@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI時代工具力：生活瑣事神助攻</title>
+<meta name="claude:search" content="普普藝術風格的 HTML 翻頁簡報，給家長的 AI 生活與教養應用講座。用左右鍵或按鈕翻頁，每頁有可複製的提示詞、家庭教育範圍對照、安全防線與快問快答。畫面是漫畫網點、粗黑框、黃紅藍粉色塊與爆炸對話框，像 Roy Lichtenstein 式的漫畫海報。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 紅焰教學｜普普藝術翻頁簡報 ===== */
+:root{
+  color-scheme:light;
+  --y:#ffe14d; --r:#ff3b3b; --b:#2fb6ff; --p:#ff5fb0; --g:#4fe08a;
+  --k:#111; --w:#fff; --paper:#fff6d8;
+  --dot:radial-gradient(rgba(17,17,17,.16) 24%, transparent 26%);
+  --star:none;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--k);color:var(--k);font:500 17px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+
+/* 上方列 */
+.bar{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--y);border-bottom:5px solid var(--k);z-index:5}
+.logo{font:900 18px "Noto Sans TC";background:var(--r);color:var(--w);padding:3px 10px;border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);transform:rotate(-2deg);white-space:nowrap}
+.btitle{flex:1;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font:26px "Bangers";letter-spacing:1px;white-space:nowrap}
+.ib{width:44px;height:44px;border:3px solid var(--k);background:var(--w);box-shadow:3px 3px 0 var(--k);font-weight:900;font-size:16px}
+.ib:active{transform:translate(3px,3px);box-shadow:none}
+
+/* 簡報軌道 */
+#deck{position:fixed;top:56px;bottom:64px;left:0;right:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(12px,2.4vw,30px);background:var(--slidebg,var(--b));background-image:var(--dot);background-size:16px 16px}
+.frame{position:relative;max-width:1240px;min-height:100%;margin:0 auto;background:var(--paper);border:6px solid var(--k);box-shadow:12px 12px 0 var(--k);padding:clamp(18px,3.4vw,44px);display:flex;flex-direction:column;gap:clamp(12px,2vw,22px)}
+
+/* 底部列 */
+.foot{position:fixed;inset:auto 0 0 0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;background:var(--y);border-top:5px solid var(--k);z-index:5}
+.nb{min-width:120px;height:46px;border:4px solid var(--k);background:var(--r);color:var(--w);font:24px "Bangers";letter-spacing:1px;box-shadow:4px 4px 0 var(--k)}
+.nb.nx{background:var(--b);color:var(--k)}
+.nb:active{transform:translate(4px,4px);box-shadow:none}
+.prog{flex:1;height:18px;border:4px solid var(--k);background:var(--w);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--p);background-image:var(--dot);background-size:8px 8px;transition:width .3s}
+
+/* 字 */
+h1,h2,h3{margin:0;font-weight:900;line-height:1.08}
+h1{font-size:clamp(40px,7vw,92px)}
+h2{font-size:clamp(30px,4.4vw,54px)}
+h3{font-size:clamp(20px,2.2vw,28px)}
+p{margin:0}
+.en{font-family:"Bangers";letter-spacing:2px;font-weight:400}
+.kick{align-self:flex-start;font:900 clamp(15px,1.6vw,19px) "Noto Sans TC";background:var(--k);color:var(--y);padding:4px 12px;transform:rotate(-1.5deg)}
+.lead{font-size:clamp(18px,2vw,23px);font-weight:700}
+mark{background:var(--y);padding:0 4px;box-shadow:inset 0 -6px 0 var(--p)}
+b{font-weight:900}
+
+/* 元件 */
+.grid{display:grid;gap:clamp(10px,1.6vw,18px)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.box{border:4px solid var(--k);box-shadow:6px 6px 0 var(--k);padding:clamp(12px,1.6vw,20px);background:var(--w)}
+.box.y{background:var(--y)}.box.r{background:var(--r);color:var(--w)}.box.b{background:var(--b)}.box.p{background:var(--p)}.box.g{background:var(--g)}
+.box h3{margin-bottom:6px}
+.box p{font-size:clamp(16px,1.6vw,19px)}
+.num{font:clamp(34px,4vw,52px)/1 "Bangers";letter-spacing:1px}
+
+.bubble{position:relative;background:var(--w);border:5px solid var(--k);border-radius:28px;padding:clamp(14px,2vw,24px);font-size:clamp(18px,2vw,24px);font-weight:700}
+.bubble::after{content:"";position:absolute;left:42px;bottom:-30px;border:15px solid transparent;border-top:22px solid var(--k);border-left:0}
+.bubble::before{content:"";position:absolute;left:47px;bottom:-19px;border:10px solid transparent;border-top:15px solid var(--w);border-left:0;z-index:1}
+.bubble small{display:block;margin-top:8px;font-size:14px;font-weight:700;color:#555}
+
+.burst{position:absolute;display:grid;place-items:center;width:clamp(110px,15vw,190px);aspect-ratio:1;background:var(--y);clip-path:var(--star);filter:drop-shadow(4px 4px 0 var(--k));font:clamp(24px,3.2vw,42px) "Bangers";letter-spacing:1px;transform:rotate(-10deg);pointer-events:none}
+.burst.r{background:var(--r);color:var(--w)}.burst.b{background:var(--b)}.burst.p{background:var(--p)}
+.burst span{transform:rotate(4deg)}
+.tr{top:-34px;right:-20px}.br{bottom:-30px;right:-18px}
+
+/* 提示詞卡 */
+.prompt{position:relative;background:var(--w);border:4px dashed var(--k);padding:clamp(14px,1.8vw,22px) clamp(14px,1.8vw,22px) 70px}
+.prompt .tag{position:absolute;top:-16px;left:14px;background:var(--b);border:3px solid var(--k);padding:1px 10px;font-weight:900;font-size:14px}
+.prompt .pt{font-size:clamp(17px,1.8vw,21px);font-weight:700}
+.copy{position:absolute;right:12px;bottom:12px;height:44px;padding:0 16px;border:3px solid var(--k);background:var(--y);font-weight:900;box-shadow:3px 3px 0 var(--k)}
+.copy:active{transform:translate(3px,3px);box-shadow:none}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--k);color:var(--w);padding:12px 16px;font-weight:700;font-size:clamp(16px,1.6vw,19px)}
+.check .en{color:var(--y);font-size:22px;flex:none}
+.law{align-self:flex-start;font-weight:900;font-size:14px;background:var(--p);border:3px solid var(--k);padding:2px 10px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;font-weight:700}
+.steps span{background:var(--w);border:3px solid var(--k);padding:4px 10px}
+
+/* 封面 */
+.cover{background:var(--r)}
+.cover .frame{background:var(--y);justify-content:center;overflow:hidden}
+.cover h1{font-size:clamp(46px,8.4vw,118px)}
+.cover h1 .l2{display:inline-block;background:var(--k);color:var(--y);padding:0 14px;margin-top:8px;transform:rotate(-2deg)}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{background:var(--w);border:4px solid var(--k);box-shadow:4px 4px 0 var(--k);padding:6px 14px;font-weight:900;font-size:clamp(15px,1.7vw,20px)}
+.phone{position:absolute;right:clamp(14px,5vw,80px);bottom:clamp(14px,5vw,60px);width:clamp(110px,16vw,210px);aspect-ratio:9/17;background:var(--k);border-radius:26px;padding:10px;transform:rotate(8deg);box-shadow:10px 10px 0 var(--r)}
+.phone div{height:100%;border-radius:18px;background:var(--b);background-image:var(--dot);background-size:10px 10px;display:grid;place-items:center;font:clamp(26px,3.4vw,46px) "Bangers";color:var(--w);text-shadow:3px 3px 0 var(--k)}
+
+/* 分隔頁 */
+.sec .frame{justify-content:center;align-items:flex-start;overflow:hidden}
+.sec h2{font-size:clamp(46px,8vw,110px)}
+.big{font:clamp(70px,14vw,190px)/.9 "Bangers";letter-spacing:4px;color:var(--w);-webkit-text-stroke:4px var(--k);text-shadow:8px 8px 0 var(--k)}
+
+/* 路線圖 */
+.road{display:grid;gap:10px}
+.road div{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:stretch;border:4px solid var(--k);background:var(--w);box-shadow:5px 5px 0 var(--k)}
+.road b{display:grid;place-items:center;background:var(--k);color:var(--y);font:24px "Bangers";letter-spacing:1px}
+.road span{padding:10px 14px;font-weight:700;font-size:clamp(16px,1.7vw,20px)}
+
+/* 十範圍 */
+.ten .box{padding:12px 14px}
+.ten .box h3{font-size:clamp(18px,1.8vw,22px)}
+.ten .box p{font-size:15px}
+.ten .hit{background:var(--y)}
+
+/* 快問快答 */
+.faq{display:grid;gap:10px}
+.faq button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border:4px solid var(--k);background:var(--w);font-weight:900;font-size:clamp(16px,1.7vw,20px);box-shadow:4px 4px 0 var(--k)}
+.faq button[aria-expanded=true]{background:var(--b)}
+.faq button i{font:26px "Bangers";font-style:normal}
+.faq .ans{display:none;border:4px solid var(--k);border-top:0;background:var(--paper);padding:12px 16px;margin-top:-10px;font-size:clamp(16px,1.6vw,19px)}
+
+/* 轉盤 */
+.pick{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.go{height:64px;padding:0 28px;border:5px solid var(--k);background:var(--r);color:var(--w);font:32px "Bangers";letter-spacing:2px;box-shadow:6px 6px 0 var(--k)}
+.go:active{transform:translate(6px,6px);box-shadow:none}
+#pickOut{min-height:160px}
+
+/* 冰箱示範照片 */
+.fridge{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:start}
+.fside{display:flex;flex-direction:column;gap:clamp(12px,2vw,22px)}
+.photo{margin:0;position:relative;background:var(--w);border:5px solid var(--k);box-shadow:8px 8px 0 var(--k);padding:10px;transform:rotate(-1.2deg)}
+.photo img{display:block;width:100%;height:auto;border:3px solid var(--k)}
+.photo figcaption{font-weight:700;font-size:14px;margin-top:8px}
+.dl{margin-top:10px;height:44px;padding:0 16px;border:3px solid var(--k);background:var(--g);font-weight:900;box-shadow:3px 3px 0 var(--k)}
+a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
+.dlhint{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#444}
+.dl:active{transform:translate(3px,3px);box-shadow:none}
+@media(max-width:820px){.fridge{grid-template-columns:minmax(0,1fr)}.photo{transform:none}}
+
+.glink{color:inherit;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.pdfdl{align-self:flex-start;font-size:clamp(16px,1.7vw,19px)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) rotate(-2deg);background:var(--k);color:var(--y);font-weight:900;padding:10px 18px;border:3px solid var(--y);z-index:9;display:none}
+
+@media(max-width:700px){
+  .btitle{display:none}
+  .nb{min-width:90px}
+  .phone{display:none}
+  .burst{width:96px}
+  .road div{grid-template-columns:80px minmax(0,1fr)}
+  .frame{box-shadow:7px 7px 0 var(--k)}
+}
+@media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}.prog i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <span class="logo">紅焰教學</span>
+  <span class="btitle">AI時代工具力：生活瑣事神助攻｜宜蘭縣家長講座</span>
+  <span class="count" id="count">1 / 1</span>
+  <button class="ib" id="snd" aria-label="音效開關" title="音效開關">🔊</button>
+  <button class="ib" id="fs" aria-label="全螢幕" title="全螢幕">⛶</button>
+</header>
+
+<main id="deck">
+
+<!-- 1 封面 -->
+<section class="slide cover" data-t="封面">
+  <div class="frame">
+    <div class="kick">宜蘭縣家長協會｜全縣家長參與國民教育精進議題</div>
+    <h1>AI時代工具力<br><span class="l2">生活瑣事神助攻！</span></h1>
+    <p class="lead">一支手機，讓家務更省力、讓親子更靠近</p>
+    <div class="meta"><span>2026/12/17（四）19:00–21:00</span><span>線上 Google Meet</span><span>講者｜紅焰教學</span></div>
+    <div class="phone"><div>AI!</div></div>
+    <div class="burst tr"><span>POW!</span></div>
+  </div>
+</section>
+
+<!-- 2 路線圖 -->
+<section class="slide" style="--slidebg:var(--p)" data-t="今晚路線圖">
+  <div class="frame">
+    <div class="kick">今晚路線圖</div>
+    <h2>兩小時，五個站</h2>
+    <div class="road">
+      <div><b>0–10'</b><span>為什麼家長需要 AI 工具力？從家庭教育法談起</span></div>
+      <div><b>10–55'</b><span>🏠 生活線：冰箱、零用錢、學校通知、家事分工</span></div>
+      <div><b>55–60'</b><span>☕ 休息一下，聊天室小投票</span></div>
+      <div><b>60–100'</b><span>💞 教養線：睡前故事、3C 公約、情緒、抓 AI 的錯</span></div>
+      <div><b>100–120'</b><span>🛡️ 三道防線、快問快答、回家先試一個</span></div>
+    </div>
+    <div class="burst p br"><span>GO!</span></div>
+  </div>
+</section>
+
+<!-- 3 家庭教育法 -->
+<section class="slide" style="--slidebg:var(--y)" data-t="家庭教育法">
+  <div class="frame">
+    <div class="kick">為什麼是「家長的」工具力？</div>
+    <h2>《家庭教育法》怎麼說</h2>
+    <div class="grid g2">
+      <div class="bubble">「為增進國民家庭生活知能、家人關係，健全家庭功能，特制定本法。」<small>第 1 條｜立法目的</small></div>
+      <div class="bubble">家庭教育的推展可採演講、座談、遠距教學等方式，並結合<mark>網際網路、行動通訊載具</mark>及其他資訊科技。<small>第 12 條｜推展方式（摘要）</small></div>
+    </div>
+    <div class="box r" style="margin-top:18px"><h3>今晚的目標</h3><p>讓手機成為<b>增進家人關係</b>的工具，而不是搶走家人時間的工具。</p></div>
+  </div>
+</section>
+
+<!-- 4 十個範圍 -->
+<section class="slide" style="--slidebg:var(--b)" data-t="家庭教育十範圍">
+  <div class="frame ten">
+    <div class="kick">家庭教育法施行細則 第 2 條</div>
+    <h2>家庭教育的十個範圍</h2>
+    <p class="lead">黃色是今晚 AI 範例會碰到的範圍</p>
+    <div class="grid g5">
+      <div class="box hit"><h3>親職教育</h3><p>父母的教養知能</p></div>
+      <div class="box hit"><h3>子職教育</h3><p>孩子的義務與權益</p></div>
+      <div class="box hit"><h3>性別教育</h3><p>性別的認知與互動</p></div>
+      <div class="box hit"><h3>婚姻教育</h3><p>伴侶關係的經營</p></div>
+      <div class="box hit"><h3>失親教育</h3><p>隔代與單親的支持</p></div>
+      <div class="box hit"><h3>倫理教育</h3><p>家人相互尊重關懷</p></div>
+      <div class="box hit"><h3>資源管理</h3><p>時間、金錢、物資</p></div>
+      <div class="box hit"><h3>多元文化</h3><p>理解與尊重差異</p></div>
+      <div class="box hit"><h3>情緒教育</h3><p>覺察、表達、管理</p></div>
+      <div class="box"><h3>人口教育</h3><p>婚姻、生育與家庭價值</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 手機三步驟 -->
+<section class="slide" style="--slidebg:var(--g)" data-t="手機三步驟">
+  <div class="frame">
+    <div class="kick">先學會這三招就夠了</div>
+    <h2>手機 AI 三步驟</h2>
+    <div class="grid g3">
+      <div class="box y"><div class="num">01</div><h3>打開 <a class="glink" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini App ↗</a></h3><p>用 Google 帳號登入，免費版就能做今晚所有範例。</p></div>
+      <div class="box b"><div class="num">02</div><h3>按「＋」或麥克風</h3><p>拍照上傳通知單、冰箱；不想打字就直接用說的。</p></div>
+      <div class="box p"><div class="num">03</div><h3>追問、修改</h3><p>「再簡單一點」「改成三人份」「用越南文」—多問幾次更好用。</p></div>
+    </div>
+    <div class="check"><span class="en">TIP</span><span>畫面以當天 App 版本為準；使用Notebook 建議用電腦。</span></div>
+  </div>
+</section>
+
+<!-- 6 生活線分隔 -->
+<section class="slide sec" style="--slidebg:var(--r)" data-t="生活線">
+  <div class="frame" style="background:var(--b)">
+    <div class="kick">第一站</div>
+    <div class="big">BAM!</div>
+    <h2>🏠 生活線</h2>
+    <p class="lead">把瑣事交給 AI，把時間還給家人</p>
+    <div class="burst tr"><span>省時!</span></div>
+  </div>
+</section>
+
+<!-- 7 A 冰箱 -->
+<section class="slide" style="--slidebg:var(--y)" data-t="A 冰箱剩食">
+  <div class="frame">
+    <div class="law">資源管理教育</div>
+    <h2>A｜冰箱剩食變晚餐</h2>
+    <div class="fridge">
+      <figure class="photo">
+        <img src="images/fridge.jpg" alt="冰箱內部：番茄、雞蛋、牛奶、萵苣、紅蘿蔔" width="1672" height="941">
+        <figcaption class="dlhint">手機長按照片下載、電腦按右鍵「複製圖片」即可。</figcaption>
+      </figure>
+      <div class="fside">
+    <div class="steps"><span>📷 拍冰箱內部</span><span>➕ 上傳</span><span>💬 貼上提示詞</span></div>
+    <div class="prompt"><span class="tag">提示詞</span><p class="pt">這是我家冰箱的照片。請用裡面看得到的食材，設計 3 道 30 分鐘內能完成的晚餐，給 2 大 2 小，孩子不吃辣。缺少的食材列成一張採買清單。</p><button class="copy">複製提示詞</button></div>
+    <div class="check"><span class="en">CHECK!</span><span>AI 可能認錯食材，煮之前看一下；食物過敏要自己把關。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 B 零用錢 -->
+<section class="slide" style="--slidebg:var(--p)" data-t="B 零用錢">
+  <div class="frame">
+    <div class="law">資源管理教育＋子職教育</div>
+    <h2>B｜孩子的零用錢制度</h2>
+    <div class="prompt"><span class="tag">提示詞</span><p class="pt">我的孩子國小四年級，想開始給零用錢。請幫我設計一個簡單的零用錢制度，包含：每週金額建議的考量點、存錢與花錢的比例、一張孩子自己能填的記帳表。語氣要讓孩子覺得被信任。設計為一份橫式 A4 規格馬卡龍風格pdf 讓我可以下載</p><button class="copy">複製提示詞</button></div>
+    <div class="grid g2">
+      <div class="box b"><h3>👨‍👩‍👧 親子一起</h3><p>把記帳表給孩子看，請孩子提一個修改意見。</p></div>
+      <div class="box y"><h3>🧭 家長決定</h3><p>金額依家庭狀況決定，AI 只提供架構。</p></div>
+    </div>
+    <a class="dl pdfdl" href="files/allowance-sample.pdf" download="我的第一個零用錢小管家.pdf" id="pdfLink">📄 下載範例 PDF：我的第一個零用錢小管家</a>
+  </div>
+</section>
+
+<!-- 9 C 學校通知 -->
+<section class="slide" style="--slidebg:var(--b)" data-t="C 學校通知">
+  <div class="frame">
+    <div class="law">多元文化教育＋隔代教養</div>
+    <h2>C｜學校通知一鍵看懂</h2>
+    <div class="steps"><span>✋ 先遮住姓名、班級座號</span><span>📷 拍通知單</span><span>💬 貼上提示詞</span></div>
+    <div class="prompt"><span class="tag">提示詞</span><p class="pt">請把這張學校通知整理成：1. 要做的事 2. 截止日期 3. 要繳的錢或要帶的東西。再把重點翻譯成越南文（或印尼文），句子要簡單。</p><button class="copy">複製提示詞</button></div>
+    <div class="grid g2">
+      <div class="box y"><h3>👵 阿公阿嬤版</h3><p>加一句「用大字、短句、條列」，或直接用說的問。</p></div>
+      <div class="box r"><h3>⚠️ 一定要對照</h3><p>日期與金額回頭看原通知；翻譯可請熟悉該語言的親友確認。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 D 家事分工 -->
+<section class="slide" style="--slidebg:var(--g)" data-t="D 家事分工">
+  <div class="frame">
+    <div class="law">婚姻教育＋性別教育</div>
+    <h2>D｜家事公平分工表</h2>
+    <div class="prompt"><span class="tag">提示詞</span><p class="pt">我們家有爸爸、媽媽、國小二年級和五年級的孩子。請列出常見家事，估計每件要花的時間，幫我們排一張一週分工表。分配時以時間與能力為準，不要依性別分配，每個人都要有輪到洗碗和倒垃圾的時候。</p><button class="copy">複製提示詞</button></div>
+    <div class="check"><span class="en">TALK!</span><span>家庭會議上，讓每個人挑一件「我想換做」的家事。分工表是討論的起點。</span></div>
+    <div class="burst p br"><span>FAIR!</span></div>
+  </div>
+</section>
+
+<!-- 11 更多生活情境 -->
+<section class="slide" style="--slidebg:var(--y)" data-t="更多生活情境">
+  <div class="frame">
+    <div class="kick">還可以這樣用</div>
+    <h2>更多生活瑣事</h2>
+    <div class="grid g3">
+      <div class="box"><h3>🔧 家電看不懂</h3><p>拍下面板或說明書，問按鍵怎麼用、燈號什麼意思</p></div>
+      <div class="box"><h3>📅 家庭行程</h3><p>截圖行程表，請 AI 找出撞期</p></div>
+      <div class="box"><h3>🏞️ 親子週末</h3><p>依孩子年齡與天氣排一日行程</p></div>
+      <div class="box"><h3>♻️ 垃圾怎麼分</h3><p>拍照問這個該丟哪一類，再對照縣市清運規定</p></div>
+      <div class="box"><h3>🗂️ 通知比一比</h3><p>多張通知的截止日期排成時間表</p></div>
+      <div class="box b"><h3>💡 你的瑣事？</h3><p>在聊天室寫下：你最想交給 AI 的一件事</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 休息 -->
+<section class="slide sec" style="--slidebg:var(--p)" data-t="休息投票">
+  <div class="frame" style="background:var(--y)">
+    <div class="kick">休息 5 分鐘</div>
+    <div class="big" style="color:var(--b)">BREAK!</div>
+    <div class="bubble" style="max-width:760px">聊天室小投票：<br>打 <b>1</b>＝最想試冰箱晚餐　打 <b>2</b>＝最想試學校通知<br>打 <b>3</b>＝零用錢　打 <b>4</b>＝家事分工</div>
+  </div>
+</section>
+
+<!-- 13 教養線分隔 -->
+<section class="slide sec" style="--slidebg:var(--b)" data-t="教養線">
+  <div class="frame" style="background:var(--p)">
+    <div class="kick">第二站</div>
+    <div class="big">WOW!</div>
+    <h2>💞 教養線</h2>
+    <p class="lead">AI 幫你練習「怎麼說」，陪伴還是靠你</p>
+    <div class="burst b tr"><span>靠近!</span></div>
+  </div>
+</section>
+
+<!-- 14 F 睡前故事 -->
+<section class="slide" style="--slidebg:var(--r)" data-t="F 睡前故事">
+  <div class="frame">
+    <div class="law">性別教育＋親職教育</div>
+    <h2>F｜打破刻板印象的睡前故事</h2>
+    <div class="prompt"><span class="tag">提示詞</span><p class="pt">請寫一個 5 分鐘的睡前故事，主角是一個喜歡修理機器的女孩和一個喜歡烘焙的男孩，他們一起解決社區的小問題。適合 7 歲，結尾問孩子一個問題。</p><button class="copy">複製提示詞</button></div>
+    <div class="check"><span class="en">TIP</span><span>不用輸入孩子的真實姓名，讓孩子自己替主角取名字更有參與感。</span></div>
+  </div>
+</section>
+
+<!-- 15 G 3C 公約 -->
+<section class="slide" style="--slidebg:var(--y)" data-t="G 3C 公約">
+  <div class="frame">
+    <div class="law">親職教育＋倫理教育</div>
+    <h2>G｜家庭會議與 3C 公約</h2>
+    <div class="prompt"><span class="tag">提示詞</span><p class="pt">請幫我準備一場 20 分鐘的家庭會議，主題是手機和平板怎麼用。孩子國小六年級。請給我：開場的一句話、3 個要一起討論的問題、一份公約草稿（包含使用時段、睡前收手機、違約怎麼辦），草稿要留空格讓孩子填。</p><button class="copy">複製提示詞</button></div>
+    <div class="grid g2">
+      <div class="box b"><h3>✍️ 一起改</h3><p>草稿由親子一起修改，孩子更願意遵守。</p></div>
+      <div class="box p"><h3>🤝 大人也守</h3><p>公約對大人也有效，孩子才覺得公平。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 H 情緒 -->
+<section class="slide" style="--slidebg:var(--g)" data-t="H 情緒溫度計">
+  <div class="frame">
+    <div class="law">情緒教育</div>
+    <h2>H｜情緒溫度計對話練習</h2>
+    <div class="prompt"><span class="tag">提示詞</span><p class="pt">孩子放學回家說「我不想上學了」。請先幫我想 3 種回應：1. 我平常可能脫口而出的說法 2. 先接住情緒的說法 3. 幫孩子說出感受的提問。再請你扮演 10 歲孩子，讓我練習對話。</p><button class="copy">複製提示詞</button></div>
+    <div class="check"><span class="en">HEART</span><span>AI 練的是說話方式；孩子情緒困擾持續時，請找導師、學校輔導室或專業協助。</span></div>
+  </div>
+</section>
+
+<!-- 17 J 抓錯 -->
+<section class="slide" style="--slidebg:var(--p)" data-t="J 抓 AI 的錯">
+  <div class="frame">
+    <div class="law">親職教育｜數位素養</div>
+    <h2>J｜親子一起抓 AI 的錯</h2>
+    <div class="grid g3">
+      <div class="box y"><div class="num">01</div><h3>問熟悉的題目</h3><p>家鄉景點、班上活動、課本內容</p></div>
+      <div class="box b"><div class="num">02</div><h3>孩子當偵探</h3><p>找出 AI 說錯或說不清楚的地方</p></div>
+      <div class="box g"><div class="num">03</div><h3>一起查證</h3><p>對照課本、官網或問老師</p></div>
+    </div>
+    <div class="bubble">孩子親眼看到「AI 會說錯」，比大人講十次更有效！</div>
+    <div class="burst r br"><span>BUSTED!</span></div>
+  </div>
+</section>
+
+<!-- 18 更多教養情境 -->
+<section class="slide" style="--slidebg:var(--b)" data-t="更多教養情境">
+  <div class="frame">
+    <div class="kick">還可以這樣用</div>
+    <h2>更多教養練習</h2>
+    <div class="grid g2">
+      <div class="box"><h3>😤 孩子跟同學吵架</h3><p>請 AI 給同理句與引導提問</p></div>
+      <div class="box"><h3>🎮 談手機與遊戲</h3><p>設計一段不吵架的親子對話</p></div>
+      <div class="box"><h3>📚 忘記帶作業</h3><p>把責備改寫成溫和又有界線的說法</p></div>
+      <div class="box"><h3>🏅 比賽沒得獎</h3><p>練習陪伴與回顧，而不是急著打氣</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 安全分隔 -->
+<section class="slide sec" style="--slidebg:var(--y)" data-t="安全守門">
+  <div class="frame" style="background:var(--r)">
+    <div class="kick">第三站</div>
+    <div class="big" style="color:var(--y)">STOP!</div>
+    <h2 style="color:var(--w)">🛡️ 安全與界線</h2>
+    <p class="lead" style="color:var(--w)">用得安心，才能用得長久</p>
+  </div>
+</section>
+
+<!-- 20 三道防線 -->
+<section class="slide" style="--slidebg:var(--r)" data-t="家長三道防線">
+  <div class="frame">
+    <div class="kick">記住這三句</div>
+    <h2>家長三道防線</h2>
+    <div class="grid g3">
+      <div class="box y"><div class="num">01</div><h3>🔒 資料不外流</h3><p>能遮就遮，能不給就不給：姓名、學號、校名、臉、地址、電話、證號、密碼。</p></div>
+      <div class="box b"><div class="num">02</div><h3>🔍 答案要查證</h3><p>AI 會很有自信地說錯。日期、金額、健康、法律資訊一定回頭對照。</p></div>
+      <div class="box p"><div class="num">03</div><h3>🧭 決定在家長</h3><p>AI 是參謀，不是家長。教養建議當參考，最後依孩子與家庭判斷。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 孩子使用界線 -->
+<section class="slide" style="--slidebg:var(--b)" data-t="孩子使用 AI">
+  <div class="frame">
+    <div class="kick">孩子也想用 AI，怎麼辦？</div>
+    <h2>孩子使用 AI 的四條界線</h2>
+    <div class="grid g2">
+      <div class="box y"><h3>👪 年齡與帳號</h3><p>各平台規定不同。以 Google 為例，未滿 13 歲需用家長監護帳號，並由家長在 Family Link 開啟 Gemini。</p></div>
+      <div class="box p"><h3>🤖 AI 不是知心朋友</h3><p>Google 也提醒家長：AI 是工具，不是傾訴心事的對象。心事請找家人和老師。</p></div>
+      <div class="box g"><h3>🏠 在共用空間用</h3><p>過濾機制不完美，建議在客廳使用；看到怪怪的內容就來跟爸媽說，不會被罵。</p></div>
+      <div class="box w"><h3>✏️ 能幫想，不能幫交</h3><p>AI 可以幫忙想、查、檢查，作業依老師規定，重點放在學習過程。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 家庭暗號 -->
+<section class="slide" style="--slidebg:var(--p)" data-t="防詐家庭暗號">
+  <div class="frame">
+    <div class="kick">AI 能假造聲音和影片了</div>
+    <h2>全家約一個「家庭暗號」</h2>
+    <div class="grid g2">
+      <div class="bubble">「媽，我出事了，快匯錢給我！」<small>聽起來像孩子的聲音，也可能是 AI 合成</small></div>
+      <div class="box y"><h3>✅ 三步驟</h3><p>1. 先問家庭暗號<br>2. 掛斷後回撥本人<br>3. 跟另一位家人確認</p></div>
+    </div>
+    <div class="check"><span class="en">FAMILY</span><span>今晚回家就和孩子一起決定暗號，也是一堂很好的數位安全課。</span></div>
+    <div class="burst tr"><span>暗號!</span></div>
+  </div>
+</section>
+
+<!-- 23 快問快答 -->
+<section class="slide" style="--slidebg:var(--y)" data-t="快問快答">
+  <div class="frame">
+    <div class="kick">點題目看答案</div>
+    <h2>家長快問快答</h2>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- 24 回家先試一個 -->
+<section class="slide" style="--slidebg:var(--g)" data-t="回家先試一個">
+  <div class="frame">
+    <div class="kick">今晚的回家功課</div>
+    <h2>不知道從哪開始？按下去！</h2>
+    <div class="pick"><button class="go" id="spin">SPIN!</button><span class="lead">隨機抽一個今晚就能試的情境</span></div>
+    <div id="pickOut" class="prompt"><span class="tag">抽中的任務</span><p class="pt">按下 SPIN! 抽一個情境</p><button class="copy">複製提示詞</button></div>
+  </div>
+</section>
+
+<!-- 25 結語 -->
+<section class="slide cover" style="--slidebg:var(--b)" data-t="謝謝">
+  <div class="frame" style="background:var(--p)">
+    <div class="kick">從一個小改變開始</div>
+    <div class="big" style="color:var(--y)">THANK YOU!</div>
+    <h2>AI 省下的時間，<br>留給家人</h2>
+    <div class="meta"><span>紅焰教學</span><span>燃燒熱情，點亮未來，教學無界限！</span></div>
+    <div class="burst tr"><span>感謝!</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <button class="nb" id="prev" aria-label="上一頁">◀ PREV</button>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <button class="nb nx" id="next" aria-label="下一頁">NEXT ▶</button>
+</footer>
+<div class="toast" id="toast">已複製！</div>
+
+<script>
+{
+  /* ---------- 星形爆炸對話框外形 ---------- */
+  const pts = [];
+  for (let i = 0; i < 28; i++) {
+    const a = Math.PI * 2 * i / 28, r = i % 2 ? 36 : 50;
+    pts.push((50 + r * Math.cos(a)).toFixed(1) + '% ' + (50 + r * Math.sin(a)).toFixed(1) + '%');
+  }
+  document.documentElement.style.setProperty('--star', 'polygon(' + pts.join(',') + ')');
+
+  /* ---------- 快問快答資料 ---------- */
+  const faqs = [
+    ['孩子幾歲可以用 AI？', '各平台規定不同，以官方最新說明為準。以 Google 為例，未滿 13 歲需用家長監護帳號，並由家長在 Family Link 開啟 Gemini，也能隨時關閉。國小階段最建議「家長陪著一起用」。'],
+    ['把聯絡簿、通知單、照片丟給 AI 安全嗎？', '先去識別化再上傳：遮住姓名、班級座號、校名、孩子的臉。也可以到設定裡管理對話紀錄。不想貼在公開社群的內容，就不要交給 AI。'],
+    ['孩子會不會變懶，作業都叫 AI 寫？', '講清楚「AI 可以幫你想、幫你查、幫你檢查，但不能幫你交」。作業依老師規定，請孩子說說這次 AI 幫了哪一步。'],
+    ['孩子把 AI 當朋友傾訴心事？', 'AI 是工具，不是傾訴心事的對象。可以用「你最近都問 AI 什麼？」當聊天切入點；情緒困擾持續就找導師、輔導室或專業協助。'],
+    ['AI 會給孩子看到不適合的內容嗎？', '過濾機制不完美。在共用空間使用、使用監護帳號、遇到不當回應按回報，並讓孩子知道看到怪內容就說，不會被罵。'],
+    ['AI 說錯了怎麼辦？', '教孩子問三題：從哪裡來的？是最新的嗎？跟原本資料一樣嗎？可以搭配「親子一起抓 AI 的錯」練習。'],
+    ['家長用 AI 寫訊息給老師可以嗎？', '可以請 AI 潤飾語氣、整理重點，送出前自己讀一遍；訊息中不要放其他孩子或家長的資料。'],
+    ['AI 的教養建議可以照做嗎？', '當作參考意見，家長最了解自己的孩子。健康、用藥、法律或安全問題，請找醫師、學校或專業人員。'],
+    ['要花錢買付費版嗎？', '今晚示範的生活瑣事，免費版大多就能做。先養成習慣，真的天天用、需要更多功能再考慮。'],
+    ['阿公阿嬤也能用嗎？', '可以！用麥克風直接說話，再請 AI「用大字、短句、條列」回答。把 App 放在手機桌面第一頁。'],
+    ['怎麼防 AI 假聲音詐騙？', '全家約定家庭暗號。接到家人急著要錢的電話或影片，先問暗號，或掛斷後回撥本人確認。'],
+    ['3C 時間怎麼約才不吵架？', '開一場家庭會議，讓孩子參與制定公約，大人也一起遵守，定期檢討調整。']
+  ];
+  const faqEl = document.getElementById('faq');
+  faqEl.innerHTML = faqs.map((f, i) =>
+    '<div><button aria-expanded="false" data-i="' + i + '"><span>Q' + (i + 1) + '　' + f[0] + '</span><i>+</i></button><div class="ans" id="a' + i + '">' + f[1] + '</div></div>'
+  ).join('');
+
+  /* ---------- 抽籤情境 ---------- */
+  const picks = [
+    ['A 冰箱剩食變晚餐', '這是我家冰箱的照片。請用裡面看得到的食材，設計 3 道 30 分鐘內能完成的晚餐，給 2 大 2 小，孩子不吃辣。缺少的食材列成一張採買清單。'],
+    ['B 零用錢制度', '我的孩子國小四年級，想開始給零用錢。請幫我設計一個簡單的零用錢制度，包含：每週金額建議的考量點、存錢與花錢的比例、一張孩子自己能填的記帳表。語氣要讓孩子覺得被信任。設計為一份橫式 A4 規格馬卡龍風格pdf 讓我可以下載'],
+    ['C 學校通知看懂', '請把這張學校通知整理成：1. 要做的事 2. 截止日期 3. 要繳的錢或要帶的東西。'],
+    ['D 家事分工表', '請列出我們家常見家事，估計每件要花的時間，幫我們排一張一週分工表，以時間與能力分配，不要依性別分配。'],
+    ['F 睡前故事', '請寫一個 5 分鐘的睡前故事，主角是一個喜歡修理機器的女孩和一個喜歡烘焙的男孩，適合 7 歲，結尾問孩子一個問題。'],
+    ['G 3C 公約', '請幫我準備一場 20 分鐘的家庭會議，主題是手機和平板怎麼用，並給我一份留空格讓孩子填的公約草稿。'],
+    ['H 情緒練習', '孩子說「我不想上學了」。請給我 3 種回應：脫口而出的、先接住情緒的、幫孩子說出感受的提問。'],
+    ['家庭暗號', '請給我們家 5 個好記又不容易被猜到的家庭暗號點子，並說明遇到可疑電話時的確認步驟。']
+  ];
+
+  /* ---------- 音效（Web Audio 合成） ---------- */
+  let ctx = null, soundOn = true;
+  const sndBtn = document.getElementById('snd');
+  function beep(freq, dur, type) {
+    if (!soundOn) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'square'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.06, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + dur);
+    } catch (e) { /* 無法播放就安靜略過 */ }
+  }
+  sndBtn.onclick = () => { soundOn = !soundOn; sndBtn.textContent = soundOn ? '🔊' : '🔇'; beep(660, .08); };
+
+  /* ---------- 翻頁 ---------- */
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const count = document.getElementById('count');
+  const bar = document.getElementById('bar');
+  let cur = 0;
+  function show() {
+    count.textContent = (cur + 1) + ' / ' + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i !== cur) beep(i > cur ? 520 : 390, .09, 'triangle');
+    cur = i;
+    deck.scrollTo({ left: slides[i].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    show();
+  }
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur + 1);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); go(cur + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+  let st;
+  deck.addEventListener('scroll', () => {
+    clearTimeout(st);
+    st = setTimeout(() => { cur = Math.round(deck.scrollLeft / deck.clientWidth); show(); }, 80);
+  });
+  window.addEventListener('resize', () => { deck.scrollLeft = slides[cur].offsetLeft; });
+
+  /* ---------- 全螢幕 ---------- */
+  document.getElementById('fs').onclick = async () => {
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch (e) { toast('此視窗不支援全螢幕，請改用瀏覽器全螢幕（F11）'); }
+  };
+
+  /* ---------- 提示 ---------- */
+  const tEl = document.getElementById('toast');
+  let tt;
+  function toast(msg) {
+    tEl.textContent = msg; tEl.style.display = 'block';
+    clearTimeout(tt); tt = setTimeout(() => { tEl.style.display = 'none'; }, 1800);
+  }
+
+
+  /* ---------- 點擊事件：複製、快問快答 ---------- */
+  document.addEventListener('click', async e => {
+    const c = e.target.closest('.copy');
+    if (c) {
+      const txt = c.parentElement.querySelector('.pt').textContent;
+      try { await navigator.clipboard.writeText(txt); toast('已複製！貼到 Gemini 試試看'); beep(880, .12, 'sine'); }
+      catch (err) { toast('無法自動複製，請長按文字複製'); }
+      return;
+    }
+    const q = e.target.closest('.faq button');
+    if (q) {
+      const open = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', String(!open));
+      q.querySelector('i').textContent = open ? '+' : '−';
+      document.getElementById('a' + q.dataset.i).style.display = open ? 'none' : 'block';
+      beep(open ? 330 : 600, .07, 'triangle');
+    }
+  });
+
+  /* ---------- 抽籤 ---------- */
+  const out = document.getElementById('pickOut');
+  document.getElementById('spin').onclick = () => {
+    let n = 0;
+    const timer = setInterval(() => {
+      const p = picks[Math.floor(Math.random() * picks.length)];
+      out.querySelector('.tag').textContent = p[0];
+      out.querySelector('.pt').textContent = p[1];
+      beep(300 + n * 40, .05);
+      if (++n > 12) { clearInterval(timer); beep(990, .25, 'sine'); }
+    }, 90);
+  };
+
+  show();
+}
+</script>
+</body>
+</html>
