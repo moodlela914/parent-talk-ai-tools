@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--p);background-image:var(--dot);background-size:16px 16px;color:var(--k);font:500 17px/1.55 "Noto Sans TC",system-ui,sans-serif;padding:16px}
 button,input{font:inherit}
-.wrap{max-width:640px;margin:0 auto;background:var(--paper);border:6px solid var(--k);box-shadow:10px 10px 0 var(--k);padding:clamp(16px,4vw,30px);display:flex;flex-direction:column;gap:16px}
+.wrap{max-width:1040px;margin:0 auto;background:var(--paper);border:6px solid var(--k);box-shadow:10px 10px 0 var(--k);padding:clamp(16px,4vw,30px);display:flex;flex-direction:column;gap:16px}
 .logo{align-self:flex-start;font:900 16px "Noto Sans TC";background:var(--r);color:var(--w);padding:3px 10px;border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);transform:rotate(-2deg)}
 h1{margin:0;font-size:clamp(28px,7vw,42px);line-height:1.12;font-weight:900}
 h1 span{display:inline-block;background:var(--k);color:var(--y);padding:0 10px;transform:rotate(-1.5deg)}
@@ -33,16 +33,24 @@ input[type=text]{width:100%;height:48px;border:4px solid var(--k);padding:0 12px
 .done .big{font:clamp(56px,16vw,96px)/.9 "Bangers";letter-spacing:3px;color:var(--w);-webkit-text-stroke:3px var(--k);text-shadow:6px 6px 0 var(--k)}
 .again{height:48px;padding:0 20px;border:4px solid var(--k);background:var(--y);font-weight:900;box-shadow:4px 4px 0 var(--k);cursor:pointer}
 .warn{background:var(--k);color:var(--y);padding:8px 12px;font-weight:700;font-size:14px;display:none}
-.share{display:flex;align-items:center;gap:14px;background:var(--w);border:4px dashed var(--k);padding:12px}
-.share img{width:104px;height:104px;flex:none;border:4px solid var(--k);box-shadow:4px 4px 0 var(--k);background:#fff}
-.share b{display:block;font-size:18px}.share span{font-size:15px;font-weight:700}
-.done .share{text-align:left;width:100%}
+.cols{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.qrcol{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.qrcard{position:relative;width:100%;max-width:400px;background:#fff;border:8px solid var(--k);box-shadow:10px 10px 0 var(--k);padding:14px}
+.qrcard img{display:block;width:100%;height:auto}
+.qrcard .pop{position:absolute;right:-26px;top:-30px;width:104px;height:104px;background:var(--b);clip-path:polygon(50% 0,62% 22%,85% 12%,80% 36%,100% 40%,84% 56%,96% 78%,72% 76%,64% 100%,50% 82%,34% 98%,28% 76%,4% 80%,16% 58%,0 40%,22% 36%,16% 12%,38% 22%);display:grid;place-items:center;font:900 22px "Noto Sans TC";transform:rotate(8deg)}
+.qrtip{background:var(--y);border:4px solid var(--k);box-shadow:4px 4px 0 var(--k);font-weight:900;font-size:18px;padding:6px 14px;transform:rotate(1.5deg)}
+.qrurl{font-size:13px;font-weight:700;word-break:break-all;opacity:.75}
+.main{display:flex;flex-direction:column;gap:16px}
+@media(max-width:780px){.cols{grid-template-columns:minmax(0,1fr)}.qrcol{order:2}.qrcard{max-width:260px}}
 button:focus-visible,input:focus-visible{outline:4px solid var(--b);outline-offset:3px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <span class="logo">紅焰教學</span>
+  <div class="cols">
+  <aside class="qrcol"><div class="qrcard"><span class="pop">掃我!</span><img src="images/ai-wish-qr.svg" alt="填寫頁 QR Code" width="400" height="400"></div><div class="qrtip">📱 手機掃描，說說您的想法</div><div class="qrurl">moodlela914.github.io/parent-talk-ai-tools/vote.html</div></aside>
+  <div class="main">
   <div id="form" style="display:flex;flex-direction:column;gap:16px">
     <h1>您希望利用 <span>AI</span> 做甚麼？</h1>
     <p class="hint">可複選，也可以寫下自己的想法；您的心聲會出現在簡報的文字雲上。</p>
@@ -53,15 +61,15 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--b);outline-offs
     </div>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
     <button class="go" id="send">送出 SEND!</button>
-    <div class="share"><img src="images/ai-wish-qr.svg" alt="填寫頁 QR Code" width="104" height="104"><div><b>分享給其他家長</b><span>請身旁的家長用手機掃描，一起填寫。</span></div></div>
     <div class="warn" id="warn">尚未設定雲端資料庫：目前資料只存在這支手機的瀏覽器，簡報不會看到。</div>
   </div>
   <div class="done" id="done">
     <div class="big">WOW!</div>
     <h1>謝謝您的分享！</h1>
     <p class="hint">請看簡報上的文字雲，也許您的心聲已經出現了。</p>
-    <div class="share"><img src="images/ai-wish-qr.svg" alt="填寫頁 QR Code" width="104" height="104"><div><b>分享給其他家長</b><span>請身旁的家長用手機掃描，一起填寫。</span></div></div>
     <button class="again" id="again">再填一次</button>
+  </div>
+  </div>
   </div>
 </div>
 <script src="wc-config.js"></script>
