@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小明的一天｜紅焰教學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffe14d;--r:#ff3b3b;--b:#2fb6ff;--p:#ff5fb0;--g:#4fe08a;--k:#111;--w:#fff;--paper:#fff6d8;--dot:radial-gradient(rgba(17,17,17,.16) 24%,transparent 26%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--b);background-image:var(--dot);background-size:16px 16px;color:var(--k);font:500 17px/1.5 "Noto Sans TC",system-ui,sans-serif;padding:0 12px 96px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--y);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto}
+header{background:var(--paper);border:6px solid var(--k);box-shadow:8px 8px 0 var(--k);margin:16px 0 14px;padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;gap:10px}
+.logo{align-self:flex-start;font:900 15px "Noto Sans TC";background:var(--r);color:#fff;padding:2px 10px;border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);transform:rotate(-2deg)}
+h1{margin:0;font-size:clamp(30px,6.5vw,52px);line-height:1.1;font-weight:900}
+h1 span{display:inline-block;background:var(--k);color:var(--y);padding:0 12px;transform:rotate(-1.5deg)}
+.hint{margin:0;font-weight:700}
+.hint b{background:var(--y);padding:0 4px}
+/* 時段導覽 */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:var(--b);background-image:var(--dot);background-size:16px 16px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--k);font-weight:900;font-size:15px;background:var(--w);border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);padding:4px 12px}
+nav a:active{transform:translate(3px,3px);box-shadow:none}
+/* 時段區塊 */
+section{margin:18px 0 26px}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sh h2{margin:0;font-size:clamp(22px,4vw,30px);font-weight:900;background:var(--c,var(--y));border:5px solid var(--k);box-shadow:5px 5px 0 var(--k);padding:2px 16px;transform:rotate(-1deg)}
+.sh small{font:700 14px "Noto Sans TC";background:var(--k);color:var(--y);padding:1px 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;padding:10px 14px;background:var(--w);border:4px solid var(--k);box-shadow:5px 5px 0 var(--k);font-weight:700;font-size:17px;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.card em{flex:none;font-style:normal;font-size:30px;line-height:1}
+.card:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--k);background:var(--y)}
+.card .n{position:absolute;right:-10px;top:-12px;min-width:34px;height:34px;display:none;place-items:center;padding:0 6px;background:var(--r);color:#fff;border:3px solid var(--k);border-radius:50%;font:20px "Bangers";letter-spacing:1px}
+.card.on .n{display:grid}
+.card.shake{animation:shk .25s}
+@keyframes shk{20%{transform:translate(-4px,0) rotate(-1deg)}60%{transform:translate(4px,0) rotate(1deg)}}
+/* 滴水 */
+.drop{position:fixed;z-index:20;pointer-events:none;font-size:28px;animation:fall .8s ease-in forwards}
+@keyframes fall{0%{transform:translateY(-6px) scale(.6);opacity:1}100%{transform:translateY(90px) scale(1.1);opacity:0}}
+/* 底部計數列 */
+.bar{position:fixed;inset:auto 0 0 0;z-index:10;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 12px;background:var(--y);border-top:5px solid var(--k)}
+.bar .cnt{font:30px "Bangers";letter-spacing:1px}
+.bar .msg{font-weight:900;font-size:15px}
+.warn{display:none;background:var(--k);color:var(--y);padding:8px 12px;font-weight:700;font-size:14px;margin-top:6px}
+footer{text-align:center;font-weight:700;font-size:14px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.drop{animation:none;opacity:0}.card.shake{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo">紅焰教學</span>
+    <h1>小明的 <span>一天</span></h1>
+    <p class="hint">小明是國小學生。下面是他從早到晚<b>可能遇到的小事</b>，想想你家孩子（或小時候的自己）有過哪些？<b>覺得像，就點一下</b>，可以重複點，越常發生點越多次。</p>
+    <p class="hint">每點一下，就是一滴水灌進簡報上的水球 💧</p>
+    <div class="warn" id="warn">尚未設定雲端資料庫：目前點擊只存在這支手機的瀏覽器，簡報不會看到。</div>
+  </header>
+  <nav id="nav" aria-label="時段"></nav>
+  <main id="main"></main>
+  <footer>點擊內容是匿名的，只會累計次數。</footer>
+</div>
+<div class="bar"><span class="cnt" id="cnt">0</span><span class="msg" id="msg">滴　點一下開始灌水！</span></div>
+<script src="wc-config.js"></script>
+<script>
+(() => {
+  /* 小明的一天：依時段列出可能遇到的負面小事（id 為 時段字母＋序號） */
+  const DAY = [
+    ['a', '🌅 起床出門', 'var(--y)', '06:30–07:30', [
+      '😴 鬧鐘響了好幾次，被爸媽叫了三遍才起床',
+      '🧦 找不到襪子、制服或要帶的東西',
+      '🍳 早餐不想吃，一直被催「快一點」',
+      '🪥 動作慢，一邊刷牙一邊被念',
+      '📝 想起昨晚的作業還沒寫完',
+      '🎒 出門才發現忘記帶水壺或聯絡簿',
+      '💢 出門前和手足為了小事吵起來',
+      '🌧️ 下雨天，鞋子和褲子都濕了',
+      '⏰ 眼看要遲到，爸媽邊開車邊唸'
+    ]],
+    ['b', '🏫 到校早自習', 'var(--g)', '07:30–08:30', [
+      '🚌 在路上被同學推擠或搶位子',
+      '📋 遲到被登記',
+      '📚 忘記帶作業被老師點名',
+      '🪑 座位被換到不喜歡的位置',
+      '👋 跟同學打招呼，對方沒有回應',
+      '🧹 掃區被分到最不想做的工作',
+      '😟 早自習考試，發現自己沒準備'
+    ]],
+    ['c', '📖 上課時間', 'var(--p)', '08:30–12:00', [
+      '❓ 聽不懂老師在講什麼，又不敢舉手',
+      '🙋 舉手很久，老師卻沒有點到他',
+      '😳 被點到回答，答錯了被同學笑',
+      '👀 一分心就被老師點名提醒',
+      '📉 考卷發回來，分數不如預期',
+      '🤫 分數被旁邊的同學看到',
+      '👥 分組時被分到不喜歡的組員',
+      '💬 小組討論，他的意見沒有人理',
+      '🏷️ 被同學取了不喜歡的綽號',
+      '✍️ 字寫得醜，被老師當眾說'
+    ]],
+    ['d', '🍱 下課與午餐', 'var(--b)', '10:00–13:00', [
+      '🙅 想加入遊戲，被說「不要跟你玩」',
+      '🚶 下課沒有人一起玩，一個人坐著',
+      '⚽ 球被別人搶走',
+      '🎲 玩遊戲輸了，被同學笑',
+      '🥦 午餐有不愛吃的菜，被要求吃完',
+      '🥣 午餐不小心打翻了',
+      '🤕 下課跑步跌倒，膝蓋擦傷',
+      '💔 好朋友跟別人一起玩，不理他',
+      '🗣️ 說給好朋友聽的秘密被傳出去',
+      '😠 被同學說「你很笨」'
+    ]],
+    ['e', '🏃 下午的課', 'var(--y)', '13:30–16:00', [
+      '🏅 體育課比賽輸了，隊友怪他',
+      '🏐 分組選人時，最後才被選',
+      '🧑‍🏫 在全班面前被老師糾正',
+      '✏️ 鉛筆盒或水壺不見了',
+      '📄 回家作業很多，下課前根本寫不完',
+      '🥱 又熱又累，上課一直想睡',
+      '🎨 作品被同學說「很醜」',
+      '🙁 老師說了一句重話，覺得很難過'
+    ]],
+    ['f', '🚪 放學與課後', 'var(--g)', '16:00–18:00', [
+      '⏳ 放學後爸媽很晚才來接，一直等',
+      '🌥️ 等到天黑，覺得有點害怕',
+      '📘 補習班進度跟不上',
+      '🎹 練琴彈錯，被唸「怎麼還是錯」',
+      '👨‍👩‍👦 被拿去跟表哥、鄰居的小孩比較',
+      '😣 安親班老師對他大聲說話',
+      '🥵 一天下來又累又餓，卻還沒回到家'
+    ]],
+    ['g', '🏠 回到家與晚餐', 'var(--p)', '18:00–20:00', [
+      '😤 一進門，發現爸媽正在吵架',
+      '😮‍💨 爸媽下班很累，沒心情聽他說話',
+      '🗨️ 想分享今天的事，被說「等一下」',
+      '🧸 弟弟妹妹弄壞他心愛的玩具',
+      '🧺 被要求做家事，覺得不公平',
+      '🍚 晚餐不合胃口，還是被要求吃完',
+      '🗣️ 吃飯時一直被念，吃不下去',
+      '📱 吃飯時，大人一直在看手機',
+      '📺 想看卡通，被說「看太久了」',
+      '🎮 玩得正開心，手機或平板被收走'
+    ]],
+    ['h', '🌙 寫功課與洗澡', 'var(--b)', '20:00–21:30', [
+      '🛁 不想洗澡，被一直催',
+      '🔁 作業被說字太醜，叫他全部重寫',
+      '🔕 寫功課時一直被打斷',
+      '📣 檢查功課時，被大聲罵「怎麼又錯」',
+      '😰 睡前才想起還有作業沒寫',
+      '📵 想多玩一下，玩具或手機被沒收',
+      '🙇 被說「你怎麼這麼不乖」',
+      '🧊 被冷處理，爸媽生氣後都不跟他說話',
+      '💬 聽到爸媽說「你真讓人失望」'
+    ]],
+    ['i', '🛏️ 睡前', 'var(--y)', '21:30 以後', [
+      '📆 明天要考試，緊張到睡不著',
+      '💭 躺在床上，一直想起白天的事',
+      '🌑 房間太暗，有點怕黑',
+      '👻 做了噩夢，半夜醒來不敢叫人',
+      '🙈 想跟爸媽說心事，卻不知道怎麼開口',
+      '🧸 覺得今天好像沒有人真的在聽他說話',
+      '😢 睡前一個人偷偷難過'
+    ]]
+  ];
+
+  const $ = id => document.getElementById(id), cfg = window.WC || {};
+  const path = cfg.balloonPath || 'balloon/clicks';
+  let total = 0; const per = {}; let warned = false;
+  if (!cfg.dbUrl) $('warn').style.display = 'block';
+
+  $('nav').innerHTML = DAY.map(d => `<a href="#s-${d[0]}">${d[1]}</a>`).join('');
+  $('main').innerHTML = DAY.map(d => `<section id="s-${d[0]}" style="--c:${d[2]}">
+    <div class="sh"><h2>${d[1]}</h2><small>${d[3]}</small></div>
+    <div class="grid">${d[4].map((t, i) => {
+      const e = t.match(/^(\S+)\s+(.*)$/);
+      return `<button type="button" class="card" data-k="${d[0]}${String(i + 1).padStart(2, '0')}"><em>${e[1]}</em><span>${e[2]}</span><b class="n">0</b></button>`;
+    }).join('')}</div></section>`).join('');
+
+  async function send(k) {
+    const rec = { k, ts: Date.now() };
+    if (!cfg.dbUrl) {
+      const key = 'bl:' + path, a = JSON.parse(localStorage.getItem(key) || '[]');
+      a.push(rec); localStorage.setItem(key, JSON.stringify(a)); return;
+    }
+    const r = await fetch(cfg.dbUrl.replace(/\/$/, '') + '/' + path + '.json', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec), keepalive: true
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+  }
+
+  const msgs = ['點一下開始灌水！', '水球慢慢變大了…', '越來越緊繃了！', '小心，快撐不住了！'];
+  $('main').addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    const k = c.dataset.k;
+    per[k] = (per[k] || 0) + 1; total++;
+    c.classList.add('on'); c.querySelector('.n').textContent = per[k];
+    c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+    $('cnt').textContent = total;
+    $('msg').textContent = '滴　' + msgs[Math.min(3, Math.floor(total / 8))];
+    const r = c.getBoundingClientRect(), d = document.createElement('span');
+    d.className = 'drop'; d.textContent = '💧';
+    d.style.left = Math.min(innerWidth - 40, Math.max(4, (e.clientX || r.left + r.width / 2) - 14)) + 'px';
+    d.style.top = ((e.clientY || r.top) - 30) + 'px';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 850);
+    if (navigator.vibrate) navigator.vibrate(15);
+    send(k).catch(() => {
+      if (!warned) { warned = true; $('msg').textContent = '網路不穩，部分點擊可能沒有送出'; }
+    });
+  });
+})();
+</script>
+</body>
+</html>
