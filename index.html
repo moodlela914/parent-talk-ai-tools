@@ -176,6 +176,24 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 .notice .stamp{position:absolute;right:10px;top:8px;border:3px solid var(--r);color:var(--r);font-weight:900;font-size:14px;padding:0 8px;transform:rotate(6deg);background:rgba(255,255,255,.85)}
 @media(max-width:900px){.nwrap{grid-template-columns:minmax(0,1fr)}}
 
+/* 情境卡片與燈箱 */
+.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative}
+.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--k)}
+.card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--k)}
+.card .more{display:inline-block;margin-top:8px;font:900 14px "Noto Sans TC";background:var(--k);color:var(--y);padding:1px 10px}
+#lb{width:min(720px,94vw);max-height:86vh;padding:0;border:6px solid var(--k);box-shadow:12px 12px 0 var(--k);background:var(--paper);color:var(--k);overflow:hidden}
+#lb::backdrop{background:rgba(17,17,17,.72);background-image:var(--dot);background-size:14px 14px}
+#lb[open]{display:flex;flex-direction:column;animation:lbpop .18s ease-out}
+@keyframes lbpop{from{transform:scale(.92) rotate(-1deg);opacity:0}to{transform:none;opacity:1}}
+.lbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--y);border-bottom:5px solid var(--k);padding:10px 14px}
+.lbhead h3{font-size:clamp(20px,3vw,28px)}
+.lbx{flex:none;width:44px;height:44px;border:3px solid var(--k);background:var(--r);color:#fff;font:900 20px sans-serif;box-shadow:3px 3px 0 var(--k)}
+.lbx:active{transform:translate(3px,3px);box-shadow:none}
+.lbbody{overflow-y:auto;padding:clamp(14px,2.4vw,24px);display:flex;flex-direction:column;gap:14px}
+.lbbody ul{margin:0;padding-left:22px;display:grid;gap:4px;font-weight:700}
+.lbbody h4{margin:0;font-size:16px;font-weight:900;background:var(--b);display:inline-block;padding:0 8px;border:3px solid var(--k)}
+@media(prefers-reduced-motion:reduce){#lb[open]{animation:none}}
+
 /* 文字雲頁 */
 .wc .wcbox{position:relative;flex:1;min-height:clamp(320px,52vh,560px);background:var(--w);border:5px solid var(--k);box-shadow:6px 6px 0 var(--k);background-image:var(--dot);background-size:14px 14px}
 .wc canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -412,12 +430,12 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     <div class="kick">還可以這樣用</div>
     <h2>更多生活瑣事</h2>
     <div class="grid g3">
-      <div class="box"><h3>🔧 家電看不懂</h3><p>拍下面板或說明書，問按鍵怎麼用、燈號什麼意思</p></div>
-      <div class="box"><h3>📅 家庭行程</h3><p>截圖行程表，請 AI 找出撞期</p></div>
-      <div class="box"><h3>🏞️ 親子週末</h3><p>依孩子年齡與天氣排一日行程</p></div>
-      <div class="box"><h3>♻️ 垃圾怎麼分</h3><p>拍照問這個該丟哪一類，再對照縣市清運規定</p></div>
-      <div class="box"><h3>🗂️ 通知比一比</h3><p>多張通知的截止日期排成時間表</p></div>
-      <div class="box b"><h3>💡 你的瑣事？</h3><p>在聊天室寫下：你最想交給 AI 的一件事</p></div>
+      <button type="button" class="box card" data-k="app"><h3>🔧 家電看不懂</h3><p>拍下面板或說明書，問按鍵怎麼用、燈號什麼意思</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" class="box card" data-k="cal"><h3>📅 家庭行程</h3><p>截圖行程表，請 AI 找出撞期</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" class="box card" data-k="wk"><h3>🏞️ 親子週末</h3><p>依孩子年齡與天氣排一日行程</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" class="box card" data-k="rec"><h3>♻️ 垃圾怎麼分</h3><p>拍照問這個該丟哪一類，再對照縣市清運規定</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" class="box card" data-k="cmp"><h3>🗂️ 通知比一比</h3><p>多張通知的截止日期排成時間表</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" class="box card b" data-k="my"><h3>💡 你的瑣事？</h3><p>在聊天室寫下：你最想交給 AI 的一件事</p><span class="more">點我看詳細 ＋</span></button>
     </div>
   </div>
 </section>
@@ -592,6 +610,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   <div class="prog" aria-hidden="true"><i id="bar"></i></div>
   <button class="nb nx" id="next" aria-label="下一頁">NEXT ▶</button>
 </footer>
+<dialog id="lb" aria-labelledby="lbT"><div class="lbhead"><h3 id="lbT"></h3><button type="button" class="lbx" id="lbX" aria-label="關閉">✕</button></div><div class="lbbody" id="lbB"></div></dialog>
 <div class="toast" id="toast">已複製！</div>
 
 <script src="wc-config.js"></script>
@@ -743,6 +762,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   document.getElementById('prev').onclick = () => go(cur - 1);
   document.getElementById('next').onclick = () => go(cur + 1);
   document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
     if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); go(cur + 1); }
     if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
     if (e.key === 'Home') go(0);
@@ -772,12 +792,41 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   }
 
 
+
+  /* ---------- 情境卡片燈箱 ---------- */
+  {
+    const D = {
+      app: ['🔧 家電看不懂', ['拍下家電的操作面板、燈號或說明書的那一頁。', '問它：每個按鍵做什麼？某個燈亮了是什麼意思？我要做某件事該按哪幾個鍵？', '不會拆開看的問題，也能請它「一步一步、一次只講一步」。'], '涉及瓦斯、電熱、漏水等安全問題，一律以原廠說明書與客服為準。', '這是我家洗衣機的操作面板照片。請告訴我：1. 每個按鍵的用途 2. 現在亮著的燈號代表什麼 3. 我想洗厚棉被，應該按哪些鍵？請用條列步驟，一次一步，簡單好懂。'],
+      cal: ['📅 家庭行程', ['把家人的行事曆、學校行事曆或群組裡的活動截圖丟給 AI。', '請它整理成一張表、找出時間撞期的地方，並提出調整建議。', '還可以請它依每個人列出「今天要帶的東西」。'], '截圖前先遮住姓名、電話與地址。', '這是我們家本週的行程截圖（已遮住姓名）。請整理成一張表，標出時間撞期的地方，建議可以怎麼調整，最後列出每個人當天要記得帶的東西。'],
+      wk: ['🏞️ 親子週末', ['告訴 AI 孩子的年齡、預算、交通方式與天氣。', '請它排出一日行程，並附上午餐、備案與要帶的物品。', '可以追問「再安排一個室內版本」。'], '營業時間、票價與交通請再上官方網站確認。', '我們家週六想在宜蘭縣安排一日親子行程，孩子 7 歲和 10 歲，預算 1,000 元內，搭大眾運輸，天氣可能下雨。請排一份 09:00–17:00 的行程，包含午餐、雨天備案與要帶的物品。'],
+      rec: ['♻️ 垃圾怎麼分', ['拍下手上的物品，問它屬於一般垃圾、資源回收還是廚餘。', '請它說明丟之前要先做什麼，例如洗乾淨、拆開、壓扁。', '順便請它提醒容易分錯的相似物品。'], 'AI 可能判斷錯，各縣市規定也不同，最後一定要對照當地環保局的清運規定。', '這是我手上這個物品的照片。請判斷它屬於一般垃圾、資源回收或廚餘哪一類，並說明丟之前要先怎麼處理。我住宜蘭縣，請提醒我最後要以縣市清運規定為準。'],
+      cmp: ['🗂️ 通知比一比', ['把多張通知（學校、補習班、社區）的文字貼在一起。', '請它依日期排序，整理成一張時間表，並標出哪個孩子要做什麼。', '如果有日期衝突，請它特別標示。'], '日期與金額要回頭對照原通知，再貼進家庭行事曆。', '以下是三張通知的內容（已遮住姓名）。請整理成一張依日期排序的時間表，欄位：日期、要做的事、要繳的錢或要帶的東西、哪個孩子。若有日期衝突請特別標示。'],
+      my: ['💡 你的瑣事？', ['想一件每週都會讓你頭痛的家庭小事：排菜單、回訊息、整理收據、安排接送……', '把它寫在聊天室，講座中我們挑幾個一起試。', '不知道怎麼開口時，先讓 AI 反問你。'], '不確定能不能交給 AI，就先從不涉及個資與安全的小事開始。', '我最想交給 AI 的一件家庭瑣事是：＿＿＿＿。請先問我需要提供哪些資訊，再一步一步幫我完成。']
+    };
+    const lb = document.getElementById('lb');
+    const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    document.addEventListener('click', e => {
+      const card = e.target.closest('.card[data-k]');
+      if (card) {
+        const d = D[card.dataset.k];
+        document.getElementById('lbT').textContent = d[0];
+        document.getElementById('lbB').innerHTML =
+          '<div><h4>怎麼用</h4><ul>' + d[1].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' +
+          '<div class="check"><span class="en">CHECK!</span><span>' + esc(d[2]) + '</span></div>' +
+          '<div class="prompt"><span class="tag">提示詞</span><p class="pt">' + esc(d[3]) + '</p><button type="button" class="copy">複製提示詞</button></div>';
+        lb.showModal(); lb.querySelector('.lbbody').scrollTop = 0; beep(700, .08, 'triangle');
+        return;
+      }
+      if (e.target.closest('#lbX') || e.target === lb) lb.close();
+    });
+  }
+
   /* ---------- 點擊事件：複製、快問快答 ---------- */
   document.addEventListener('click', async e => {
     const c = e.target.closest('.copy');
     if (c) {
       const txt = c.parentElement.querySelector('.pt').textContent;
-      try { await navigator.clipboard.writeText(txt); toast('已複製！貼到 Gemini 試試看'); beep(880, .12, 'sine'); }
+      try { await navigator.clipboard.writeText(txt); toast('已複製！貼到 Gemini 試試看'); beep(880, .12, 'sine'); const t0 = c.textContent; c.textContent = '已複製 ✔'; setTimeout(() => { c.textContent = t0; }, 1500); }
       catch (err) { toast('無法自動複製，請長按文字複製'); }
       return;
     }
