@@ -275,6 +275,26 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 @media(max-width:900px){.bl .blgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.wob,.flow,.blstage.shake,.blstage.boomed .boom{animation:none}#bal{transition:none}}
 
+/* 講者介紹 */
+.sp{gap:clamp(8px,1.4vw,16px)}
+.sp h2{font-size:clamp(26px,3.4vw,42px)}
+.spgrid{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.spwho{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.spimg{position:relative}
+.spimg img{display:block;height:clamp(200px,36vh,340px);width:auto;filter:drop-shadow(8px 8px 0 var(--k));animation:spfloat 3.2s ease-in-out infinite alternate}
+@keyframes spfloat{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-8px) rotate(1deg)}}
+.spb{right:-62px;top:-6px;width:96px;font:30px "Bangers";letter-spacing:1px;transform:rotate(8deg)}
+.spname{background:var(--k);color:var(--y);font-weight:900;font-size:clamp(18px,2vw,24px);padding:2px 14px;transform:rotate(-1.5deg)}
+.spedu{font-weight:700;font-size:15px}
+.spinfo{display:flex;flex-direction:column;gap:clamp(6px,.9vw,10px)}
+.spinfo .box{padding:clamp(8px,1vw,12px) clamp(10px,1.2vw,16px)}
+.spinfo .box h3{margin-bottom:3px;font-size:clamp(17px,1.7vw,22px)}
+.spinfo .box p{font-size:clamp(14px,1.35vw,17px);line-height:1.6}
+.splist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.splist li{background:var(--w);border:3px solid var(--k);padding:2px 10px;font-weight:700;font-size:clamp(13px,1.3vw,16px);line-height:1.45}
+@media(max-width:860px){.spgrid{grid-template-columns:minmax(0,1fr)}.splist{grid-template-columns:minmax(0,1fr)}.spb{right:-40px}}
+@media(prefers-reduced-motion:reduce){.spimg img{animation:none}}
+
 /* 文字雲頁 */
 .wc .wcbox{position:relative;flex:1;min-height:clamp(320px,52vh,560px);background:var(--w);border:5px solid var(--k);box-shadow:6px 6px 0 var(--k);background-image:var(--dot);background-size:14px 14px}
 .wc canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -304,6 +324,42 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     <div class="meta"><span>2026/12/17（四）19:00–21:00</span><span>線上 Google Meet</span><span>講者｜紅焰教學</span></div>
     <div class="phone"><div>AI!</div></div>
     <div class="burst tr"><span>POW!</span></div>
+  </div>
+</section>
+
+<!-- 1.5 講者介紹 -->
+<section class="slide" style="--slidebg:var(--b)" data-t="講者介紹">
+  <div class="frame sp">
+    <div class="kick">講者介紹</div>
+    <h2>黃泓諺／<mark>紅焰</mark></h2>
+    <div class="spgrid">
+      <div class="spwho">
+        <div class="spimg"><img src="images/speaker.png" alt="講者黃泓諺（紅焰）的 Q 版人物" width="204" height="443"><div class="burst r spb"><span>HI!</span></div></div>
+        <div class="spname">黃泓諺／紅焰</div>
+        <div class="spedu">竹師語教系・中興台文所</div>
+      </div>
+      <div class="spinfo">
+        <div class="box y">
+          <h3>現任</h3>
+          <ul class="splist">
+            <li>資訊教育輔導小組專任輔導員第九年</li>
+            <li>家庭教育輔導團兼任輔導員七年</li>
+            <li>教育部數位教學指引培力工作坊講師</li>
+            <li>夢的 N 次方數位協力計畫內部專家</li>
+            <li>臺中夢 N 科技領域召集人</li>
+            <li>Gemini AI 認證教育工作者</li>
+          </ul>
+        </div>
+        <div class="box p">
+          <h3>教學經歷</h3>
+          <p>音樂科任、中高年級導師、電腦專任、資優教育方案教師、補校外籍配偶班教師、程式教育社團教師；指導演說、作文、話劇及電腦競賽；太陽能玩具、風力能、空氣火箭、智能車、溜冰隊、管樂團打擊分部老師、南陽胡琴教師團指導老師。</p>
+        </div>
+        <div class="box g">
+          <h3>行政經歷</h3>
+          <p>特教組長、出納組長。</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
