@@ -181,9 +181,9 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 .card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--k)}
 .card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--k)}
 .card .more{display:inline-block;margin-top:8px;font:900 14px "Noto Sans TC";background:var(--k);color:var(--y);padding:1px 10px}
-#lb{width:min(720px,94vw);max-height:86vh;padding:0;border:6px solid var(--k);box-shadow:12px 12px 0 var(--k);background:var(--paper);color:var(--k);overflow:hidden}
-#lb::backdrop{background:rgba(17,17,17,.72);background-image:var(--dot);background-size:14px 14px}
-#lb[open]{display:flex;flex-direction:column;animation:lbpop .18s ease-out}
+.dlg{width:min(720px,94vw);max-height:86vh;padding:0;border:6px solid var(--k);box-shadow:12px 12px 0 var(--k);background:var(--paper);color:var(--k);overflow:hidden}
+.dlg::backdrop{background:rgba(17,17,17,.72);background-image:var(--dot);background-size:14px 14px}
+.dlg[open]{display:flex;flex-direction:column;animation:lbpop .18s ease-out}
 @keyframes lbpop{from{transform:scale(.92) rotate(-1deg);opacity:0}to{transform:none;opacity:1}}
 .lbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--y);border-bottom:5px solid var(--k);padding:10px 14px}
 .lbhead h3{font-size:clamp(20px,3vw,28px)}
@@ -192,7 +192,17 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 .lbbody{overflow-y:auto;padding:clamp(14px,2.4vw,24px);display:flex;flex-direction:column;gap:14px}
 .lbbody ul{margin:0;padding-left:22px;display:grid;gap:4px;font-weight:700}
 .lbbody h4{margin:0;font-size:16px;font-weight:900;background:var(--b);display:inline-block;padding:0 8px;border:3px solid var(--k)}
-@media(prefers-reduced-motion:reduce){#lb[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){.dlg[open]{animation:none}}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toc .sech{grid-column:1/-1;margin-top:6px;font:900 15px "Noto Sans TC";background:var(--k);color:var(--y);padding:2px 10px}
+.toc button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:48px;padding:6px 10px;border:3px solid var(--k);background:var(--w);box-shadow:3px 3px 0 var(--k);font:700 16px "Noto Sans TC",sans-serif;color:var(--k);cursor:pointer}
+.toc button i{flex:none;min-width:34px;font:22px "Bangers";font-style:normal;letter-spacing:1px;background:var(--p);border:2px solid var(--k);text-align:center;padding:0 4px}
+.toc button small{display:block;font-size:12px;font-weight:500;color:#555}
+.toc button[aria-current=true]{background:var(--y)}
+.toc button:active{transform:translate(3px,3px);box-shadow:none}
+@media(max-width:560px){.toc{grid-template-columns:minmax(0,1fr)}}
 
 /* 文字雲頁 */
 .wc .wcbox{position:relative;flex:1;min-height:clamp(320px,52vh,560px);background:var(--w);border:5px solid var(--k);box-shadow:6px 6px 0 var(--k);background-image:var(--dot);background-size:14px 14px}
@@ -207,6 +217,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   <span class="logo">紅焰教學</span>
   <span class="btitle">AI時代工具力：生活瑣事神助攻｜宜蘭縣家長講座</span>
   <span class="count" id="count">1 / 1</span>
+  <button class="ib" id="tocBtn" aria-label="目錄" title="目錄（T）">☰</button>
   <button class="ib" id="snd" aria-label="音效開關" title="音效開關">🔊</button>
   <button class="ib" id="fs" aria-label="全螢幕" title="全螢幕">⛶</button>
 </header>
@@ -499,9 +510,9 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     <div class="law">親職教育｜數位素養</div>
     <h2>J｜親子一起抓 AI 的錯</h2>
     <div class="grid g3">
-      <div class="box y"><div class="num">01</div><h3>問熟悉的題目</h3><p>家鄉景點、班上活動、課本內容</p></div>
-      <div class="box b"><div class="num">02</div><h3>孩子當偵探</h3><p>找出 AI 說錯或說不清楚的地方</p></div>
-      <div class="box g"><div class="num">03</div><h3>一起查證</h3><p>對照課本、官網或問老師</p></div>
+      <button type="button" data-k="j1" class="card box y"><div class="num">01</div><h3>問熟悉的題目</h3><p>家鄉景點、班上活動、課本內容</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" data-k="j2" class="card box b"><div class="num">02</div><h3>孩子當偵探</h3><p>找出 AI 說錯或說不清楚的地方</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" data-k="j3" class="card box g"><div class="num">03</div><h3>一起查證</h3><p>對照課本、官網或問老師</p><span class="more">點我看詳細 ＋</span></button>
     </div>
     <div class="bubble">孩子親眼看到「AI 會說錯」，比大人講十次更有效！</div>
     <div class="burst r br"><span>BUSTED!</span></div>
@@ -514,10 +525,10 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     <div class="kick">還可以這樣用</div>
     <h2>更多教養練習</h2>
     <div class="grid g2">
-      <div class="box"><h3>😤 孩子跟同學吵架</h3><p>請 AI 給同理句與引導提問</p></div>
-      <div class="box"><h3>🎮 談手機與遊戲</h3><p>設計一段不吵架的親子對話</p></div>
-      <div class="box"><h3>📚 忘記帶作業</h3><p>把責備改寫成溫和又有界線的說法</p></div>
-      <div class="box"><h3>🏅 比賽沒得獎</h3><p>練習陪伴與回顧，而不是急著打氣</p></div>
+      <button type="button" data-k="p1" class="card box"><h3>😤 孩子跟同學吵架</h3><p>請 AI 給同理句與引導提問</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" data-k="p2" class="card box"><h3>🎮 談手機與遊戲</h3><p>設計一段不吵架的親子對話</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" data-k="p3" class="card box"><h3>📚 忘記帶作業</h3><p>把責備改寫成溫和又有界線的說法</p><span class="more">點我看詳細 ＋</span></button>
+      <button type="button" data-k="p4" class="card box"><h3>🏅 比賽沒得獎</h3><p>練習陪伴與回顧，而不是急著打氣</p><span class="more">點我看詳細 ＋</span></button>
     </div>
   </div>
 </section>
@@ -610,7 +621,8 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   <div class="prog" aria-hidden="true"><i id="bar"></i></div>
   <button class="nb nx" id="next" aria-label="下一頁">NEXT ▶</button>
 </footer>
-<dialog id="lb" aria-labelledby="lbT"><div class="lbhead"><h3 id="lbT"></h3><button type="button" class="lbx" id="lbX" aria-label="關閉">✕</button></div><div class="lbbody" id="lbB"></div></dialog>
+<dialog id="lb" class="dlg" aria-labelledby="lbT"><div class="lbhead"><h3 id="lbT"></h3><button type="button" class="lbx" id="lbX" aria-label="關閉">✕</button></div><div class="lbbody" id="lbB"></div></dialog>
+<dialog id="toc" class="dlg" aria-labelledby="tocT"><div class="lbhead"><h3 id="tocT">📑 簡報目錄</h3><button type="button" class="lbx" id="tocX" aria-label="關閉">✕</button></div><div class="lbbody"><div class="toc" id="tocList"></div></div></dialog>
 <div class="toast" id="toast">已複製！</div>
 
 <script src="wc-config.js"></script>
@@ -775,6 +787,36 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   });
   window.addEventListener('resize', () => { deck.scrollLeft = slides[cur].offsetLeft; });
 
+
+  /* ---------- 目錄 ---------- */
+  {
+    const dlg = document.getElementById('toc'), list = document.getElementById('tocList');
+    function build() {
+      list.innerHTML = '';
+      slides.forEach((sl, i) => {
+        if (sl.classList.contains('sec') && sl.dataset.t !== '休息投票') {
+          const h = document.createElement('div'); h.className = 'sech'; h.textContent = sl.dataset.t; list.appendChild(h);
+        }
+        const h2 = sl.querySelector('h2'), sub = h2 && !sl.classList.contains('sec') ? h2.textContent.trim() : '';
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
+        if (i === cur) b.setAttribute('aria-current', 'true');
+        b.innerHTML = '<i>' + (i + 1) + '</i><span>' + sl.dataset.t + (sub && sub !== sl.dataset.t ? '<small>' + sub.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '</small>' : '') + '</span>';
+        list.appendChild(b);
+      });
+    }
+    function openToc() { build(); dlg.showModal(); const c = list.querySelector('[aria-current]'); if (c) c.scrollIntoView({ block: 'center' }); beep(700, .08, 'triangle'); }
+    document.getElementById('tocBtn').onclick = openToc;
+    document.getElementById('tocX').onclick = () => dlg.close();
+    dlg.addEventListener('click', e => {
+      if (e.target === dlg) return dlg.close();
+      const b = e.target.closest('button[data-i]');
+      if (b) { dlg.close(); go(+b.dataset.i); }
+    });
+    document.addEventListener('keydown', e => {
+      if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); openToc(); }
+    });
+  }
+
   /* ---------- 全螢幕 ---------- */
   document.getElementById('fs').onclick = async () => {
     try {
@@ -796,6 +838,13 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   /* ---------- 情境卡片燈箱 ---------- */
   {
     const D = {
+      j1: ['🔎 問熟悉的題目', ['選孩子最熟、大人也知道答案的題目：家鄉景點、班上活動、課本單元。', '題目問得越具體，越容易看出 AI 哪裡說得不對。', '先請 AI「用國小三年級聽得懂的方式」回答，孩子比較能參與。'], '不要用涉及真實姓名、住址或學校資料的題目來練習。', '請介紹宜蘭的龜山島，包含位置、特色與可以做的活動。請用國小三年級聽得懂的方式說明，大約 200 字。'],
+      j2: ['🕵️ 孩子當偵探', ['把 AI 的回答給孩子看，請他標出「奇怪、不確定、跟我知道的不一樣」的地方。', '大人先不要給答案，讓孩子說出為什麼覺得怪。', '抓到一個就加一分，氣氛輕鬆比正確率更重要。'], '重點是培養懷疑與查證的習慣，不是評斷誰答對、誰答錯。', '請介紹宜蘭的龜山島，但故意在內容裡藏 2 個小錯誤。先不要公布答案，等我和孩子猜完你再說。'],
+      j3: ['✅ 一起查證', ['對照課本、學校或政府官方網站，或帶著問題去問老師。', '也可以反問 AI：哪些部分你很確定、哪些可能不準？', '查完一起討論：下次再看到 AI 的回答，我們要先做什麼？'], 'AI 給的來源與連結也可能是錯的，一定要親自點開確認。', '你剛剛說的內容，哪些是你很確定的、哪些可能不準確？請列出我可以去哪裡查證，例如官方網站、課本哪個單元，或該問哪一類專家。'],
+      p1: ['😤 孩子跟同學吵架', ['先用幾句話說明事情經過，遮住孩子與同學的姓名。', '請 AI 提供「同理句」和「引導提問」，而不是叫它下結論。', '家長用自己的話說出口，效果比照念更好。'], '如果涉及霸凌、受傷或孩子持續情緒低落，請找導師、輔導室或專業人員。', '孩子今天放學說他和好朋友吵架了，覺得很生氣也很難過。請給我：1. 三句先接住孩子情緒的同理句 2. 三個幫孩子說出感受的提問 3. 一個不責怪任何一方、明天可以嘗試的小行動。'],
+      p2: ['🎮 談手機與遊戲', ['描述孩子的年級、玩的時間與你擔心的地方。', '請 AI 設計一段對話：怎麼開場、孩子可能怎麼回、你可以怎麼接。', '最後一起訂出 2 條雙方都同意的約定。'], '約定要大人也遵守，並定期一起檢討調整。', '我的孩子國小五年級，常常玩手機遊戲玩過頭。請設計一段不吵架的親子對話：開場怎麼說、孩子可能的回應、我可以怎麼回應，最後一起討論出 2 條遊戲時間約定。'],
+      p3: ['📚 忘記帶作業', ['把你脫口而出的那句話貼給 AI。', '請它改寫成「溫和但有界線」的說法，並提供幫孩子建立檢查習慣的小方法。', '改寫後唸出來，確認像是你會說的話。'], '界線是「事情要負責」，不是「否定孩子這個人」。', '孩子今天又忘記帶作業。我原本想說的是：「你怎麼老是這樣！」請改寫成溫和但有界線的說法，並給我 3 個幫孩子建立出門前檢查習慣的小方法。'],
+      p4: ['🏅 比賽沒得獎', ['先陪伴，再回顧，不急著打氣。', '請 AI 給你陪伴的句子，以及幫孩子回顧「這次學到什麼」的提問。', '最後選一件這週能一起做的小事，把注意力從結果移回過程。'], '孩子的感受不需要被立刻修好，先讓他說完。', '孩子很努力準備比賽卻沒得獎，回家後很沮喪。請給我：1. 三句先陪伴的話 2. 兩個幫孩子回顧「這次學到什麼」的問題 3. 一件這週可以一起做的小事。請避免急著說「沒關係，下次加油」。'],
       app: ['🔧 家電看不懂', ['拍下家電的操作面板、燈號或說明書的那一頁。', '問它：每個按鍵做什麼？某個燈亮了是什麼意思？我要做某件事該按哪幾個鍵？', '不會拆開看的問題，也能請它「一步一步、一次只講一步」。'], '涉及瓦斯、電熱、漏水等安全問題，一律以原廠說明書與客服為準。', '這是我家洗衣機的操作面板照片。請告訴我：1. 每個按鍵的用途 2. 現在亮著的燈號代表什麼 3. 我想洗厚棉被，應該按哪些鍵？請用條列步驟，一次一步，簡單好懂。'],
       cal: ['📅 家庭行程', ['把家人的行事曆、學校行事曆或群組裡的活動截圖丟給 AI。', '請它整理成一張表、找出時間撞期的地方，並提出調整建議。', '還可以請它依每個人列出「今天要帶的東西」。'], '截圖前先遮住姓名、電話與地址。', '這是我們家本週的行程截圖（已遮住姓名）。請整理成一張表，標出時間撞期的地方，建議可以怎麼調整，最後列出每個人當天要記得帶的東西。'],
       wk: ['🏞️ 親子週末', ['告訴 AI 孩子的年齡、預算、交通方式與天氣。', '請它排出一日行程，並附上午餐、備案與要帶的物品。', '可以追問「再安排一個室內版本」。'], '營業時間、票價與交通請再上官方網站確認。', '我們家週六想在宜蘭縣安排一日親子行程，孩子 7 歲和 10 歲，預算 1,000 元內，搭大眾運輸，天氣可能下雨。請排一份 09:00–17:00 的行程，包含午餐、雨天備案與要帶的物品。'],
