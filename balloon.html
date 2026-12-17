@@ -39,6 +39,9 @@ section{margin:18px 0 26px}
 .card .n{position:absolute;right:-10px;top:-12px;min-width:34px;height:34px;display:none;place-items:center;padding:0 6px;background:var(--r);color:#fff;border:3px solid var(--k);border-radius:50%;font:20px "Bangers";letter-spacing:1px}
 .card.on .n{display:grid}
 .card.shake{animation:shk .25s}
+.card.max{background:#e9e4cf;color:#555;box-shadow:2px 2px 0 var(--k);transform:translate(3px,3px);cursor:default}
+.card.max .n{background:var(--g);color:var(--k)}
+.card.max em{filter:grayscale(1);opacity:.6}
 @keyframes shk{20%{transform:translate(-4px,0) rotate(-1deg)}60%{transform:translate(4px,0) rotate(1deg)}}
 /* 滴水 */
 .drop{position:fixed;z-index:20;pointer-events:none;font-size:28px;animation:fall .8s ease-in forwards}
@@ -57,7 +60,7 @@ footer{text-align:center;font-weight:700;font-size:14px;margin-top:10px}
   <header>
     <span class="logo">紅焰教學</span>
     <h1>小明的 <span>一天</span></h1>
-    <p class="hint">小明是國小學生。下面是他從早到晚<b>可能遇到的小事</b>，想想你家孩子（或小時候的自己）有過哪些？<b>覺得像，就點一下</b>，可以重複點，越常發生點越多次。</p>
+    <p class="hint">小明是國小學生。下面是他從早到晚<b>可能遇到的小事</b>，想想你家孩子（或小時候的自己）有過哪些？<b>覺得像，就點一下</b>；越常發生就多點幾下，<b>每個情境最多點 3 下</b>。</p>
     <p class="hint">每點一下，就是一滴水灌進簡報上的水球 💧</p>
     <div class="warn" id="warn">尚未設定雲端資料庫：目前點擊只存在這支手機的瀏覽器，簡報不會看到。</div>
   </header>
@@ -170,7 +173,9 @@ footer{text-align:center;font-weight:700;font-size:14px;margin-top:10px}
 
   const $ = id => document.getElementById(id), cfg = window.WC || {};
   const path = cfg.balloonPath || 'balloon/clicks';
-  let total = 0; const per = {}; let warned = false;
+  const MAX = 3, SS = 'bl:per:' + (cfg.balloonPath || 'balloon/clicks');
+  let total = 0, per = {}; let warned = false;
+  try { per = JSON.parse(sessionStorage.getItem(SS) || '{}'); } catch (e) { per = {}; }
   if (!cfg.dbUrl) $('warn').style.display = 'block';
 
   $('nav').innerHTML = DAY.map(d => `<a href="#s-${d[0]}">${d[1]}</a>`).join('');
@@ -193,12 +198,24 @@ footer{text-align:center;font-weight:700;font-size:14px;margin-top:10px}
     if (!r.ok) throw new Error('HTTP ' + r.status);
   }
 
+  function paint(c, n) {
+    c.classList.toggle('on', n > 0); c.classList.toggle('max', n >= MAX);
+    c.querySelector('.n').textContent = n >= MAX ? '✔' : n;
+    c.setAttribute('aria-label', c.textContent.replace(/\d+$|✔$/, '') + (n >= MAX ? '（已點滿 3 下）' : ''));
+  }
+  total = Object.values(per).reduce((a, b) => a + b, 0); $('cnt').textContent = total;
+  document.querySelectorAll('.card').forEach(c => { if (per[c.dataset.k]) paint(c, per[c.dataset.k]); });
   const msgs = ['點一下開始灌水！', '水球慢慢變大了…', '越來越緊繃了！', '小心，快撐不住了！'];
   $('main').addEventListener('click', e => {
     const c = e.target.closest('.card'); if (!c) return;
     const k = c.dataset.k;
+    if ((per[k] || 0) >= MAX) {
+      c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      $('msg').textContent = '這個情境已點滿 3 下，換別的看看！'; return;
+    }
     per[k] = (per[k] || 0) + 1; total++;
-    c.classList.add('on'); c.querySelector('.n').textContent = per[k];
+    try { sessionStorage.setItem(SS, JSON.stringify(per)); } catch (e) { /* 無痕模式等情況略過 */ }
+    paint(c, per[k]);
     c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
     $('cnt').textContent = total;
     $('msg').textContent = '滴　' + msgs[Math.min(3, Math.floor(total / 8))];
