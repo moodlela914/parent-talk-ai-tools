@@ -156,6 +156,26 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 }
 @media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}.prog i{transition:none}}
 
+/* 示範學校通知 */
+.nwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(14px,2vw,26px);align-items:start}
+.nwrap .nleft{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,18px)}
+.nbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.nbar b{background:var(--k);color:var(--y);padding:2px 10px;font-size:15px}
+.ncopy{height:44px;padding:0 16px;border:3px solid var(--k);background:var(--g);font-weight:900;box-shadow:3px 3px 0 var(--k)}
+.ncopy:active{transform:translate(3px,3px);box-shadow:none}
+.notice{position:relative;background:#fff;border:4px solid var(--k);box-shadow:8px 8px 0 var(--k);padding:clamp(14px,1.8vw,22px);padding-top:40px;font-size:15px;line-height:1.55;font-weight:500}
+.notice h4{margin:0 0 2px;font-size:clamp(17px,1.7vw,20px);font-weight:900;text-align:center}
+.notice .no{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:13px;border-bottom:3px double var(--k);padding-bottom:6px;margin-bottom:8px}
+.notice h5{margin:12px 0 4px;font-size:15px;font-weight:900;background:var(--y);display:inline-block;padding:0 8px}
+.notice table{width:100%;border-collapse:collapse;font-size:14px}
+.notice th,.notice td{border:2px solid var(--k);padding:3px 7px;text-align:left;vertical-align:top}
+.notice th{background:#f0e6c0;font-weight:900;white-space:nowrap}
+.notice td.n{text-align:right;white-space:nowrap}
+.notice ul{margin:2px 0;padding-left:20px}
+.notice .cut{margin-top:12px;border-top:3px dashed var(--k);padding-top:8px}
+.notice .stamp{position:absolute;right:10px;top:8px;border:3px solid var(--r);color:var(--r);font-weight:900;font-size:14px;padding:0 8px;transform:rotate(6deg);background:rgba(255,255,255,.85)}
+@media(max-width:900px){.nwrap{grid-template-columns:minmax(0,1fr)}}
+
 /* 文字雲頁 */
 .wc .wcbox{position:relative;flex:1;min-height:clamp(320px,52vh,560px);background:var(--w);border:5px solid var(--k);box-shadow:6px 6px 0 var(--k);background-image:var(--dot);background-size:14px 14px}
 .wc canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -311,11 +331,66 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   <div class="frame">
     <div class="law">多元文化教育＋隔代教養</div>
     <h2>C｜學校通知一鍵看懂</h2>
-    <div class="steps"><span>✋ 先遮住姓名、班級座號</span><span>📷 拍通知單</span><span>💬 貼上提示詞</span></div>
-    <div class="prompt"><span class="tag">提示詞</span><p class="pt">請把這張學校通知整理成：1. 要做的事 2. 截止日期 3. 要繳的錢或要帶的東西。再把重點翻譯成越南文（或印尼文），句子要簡單。</p><button class="copy">複製提示詞</button></div>
-    <div class="grid g2">
-      <div class="box y"><h3>👵 阿公阿嬤版</h3><p>加一句「用大字、短句、條列」，或直接用說的問。</p></div>
-      <div class="box r"><h3>⚠️ 一定要對照</h3><p>日期與金額回頭看原通知；翻譯可請熟悉該語言的親友確認。</p></div>
+    <div class="nwrap">
+      <div class="nleft">
+        <div class="steps"><span>✋ 先遮住姓名、班級座號</span><span>📋 複製右邊的示範通知</span><span>💬 貼上提示詞＋通知</span></div>
+        <div class="prompt"><span class="tag">提示詞</span><p class="pt">請把這張學校通知整理成：1. 要做的事 2. 截止日期 3. 要繳的錢或要帶的東西。再把重點翻譯成越南文（或印尼文），句子要簡單。</p><button class="copy">複製提示詞</button></div>
+        <div class="box y"><h3>👵 阿公阿嬤版</h3><p>加一句「用大字、短句、條列」，或直接用說的問。</p></div>
+        <div class="box r"><h3>⚠️ 一定要對照</h3><p>日期與金額回頭看原通知；翻譯可請熟悉該語言的親友確認。</p></div>
+      </div>
+      <div class="nright">
+        <div class="nbar"><b>示範通知單（內容虛構）</b><button class="ncopy" data-target="noticeDoc">📋 複製通知內容</button></div>
+        <div class="notice" id="noticeDoc">
+          <span class="stamp">示範用・內容虛構</span>
+          <h4>○○國小 115 學年度第一學期　三年級校外教學暨家長說明會通知</h4>
+          <div class="no"><span>發文日期：民國 115 年 12 月 15 日</span><span>字號：○小學字第 1150001234 號</span><span>受文者：三年級全體家長</span></div>
+          <h5>一、活動資訊</h5>
+          <table>
+            <tr><th>活動名稱</th><td>生態農場探索與手作體驗</td></tr>
+            <tr><th>活動日期</th><td>115 年 12 月 30 日（三）08:00 校門口集合，16:30 返校解散</td></tr>
+            <tr><th>地點</th><td>○○生態農場（遊覽車約 70 分鐘）</td></tr>
+            <tr><th>雨天備案</th><td>前一日（12 月 29 日）17:00 前於班級群組公告；若延期，改至 116 年 1 月 6 日（三）</td></tr>
+          </table>
+          <h5>二、費用（請於 12 月 22 日前繳交）</h5>
+          <table>
+            <tr><th>項目</th><th>金額</th><th>說明</th></tr>
+            <tr><td>遊覽車費</td><td class="n">180 元</td><td>全班平均分攤</td></tr>
+            <tr><td>門票及手作材料</td><td class="n">120 元</td><td>低收入戶、中低收入戶學生免繳，請洽導師</td></tr>
+            <tr><td>平安保險</td><td class="n">30 元</td><td>全員投保</td></tr>
+            <tr><td>午餐（選訂）</td><td class="n">90 元</td><td>素食、葷食擇一；不訂者請自備</td></tr>
+            <tr><th>合計</th><td class="n">330 元</td><td>訂午餐者合計 420 元</td></tr>
+          </table>
+          <h5>三、攜帶物品</h5>
+          <ul>
+            <li>必帶：水壺、帽子、輕便雨衣、環保餐具、健保卡影本</li>
+            <li>建議：薄外套、防曬用品、暈車藥（請先告知導師）</li>
+            <li>請勿攜帶：玩具、零食、手機及貴重物品</li>
+          </ul>
+          <h5>四、重要日期</h5>
+          <table>
+            <tr><th>12 月 22 日（二）</th><td>回條與費用截止</td></tr>
+            <tr><th>12 月 25 日（五）19:00</th><td>家長說明會（視訊，連結另行寄送）</td></tr>
+            <tr><th>12 月 30 日（三）</th><td>校外教學當天</td></tr>
+          </table>
+          <h5>五、注意事項</h5>
+          <ul>
+            <li>有食物過敏或特殊疾病者，請於回條註明並電話告知導師。</li>
+            <li>因故不參加者，當日仍須到校，學校將安排課程。</li>
+            <li>逾期未交回條者，視同不參加。</li>
+          </ul>
+          <div class="cut">
+            <h5>回條（請於 12 月 22 日前交回）</h5>
+            <table>
+              <tr><th>學生姓名／座號</th><td>＿＿＿＿＿＿＿＿　／　＿＿＿＿＿＿</td></tr>
+              <tr><th>是否參加</th><td>□ 同意參加　□ 不參加</td></tr>
+              <tr><th>午餐</th><td>□ 訂葷食　□ 訂素食　□ 自備</td></tr>
+              <tr><th>過敏或特殊狀況</th><td>＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</td></tr>
+              <tr><th>緊急聯絡電話</th><td>＿＿＿＿＿＿＿＿＿＿＿＿</td></tr>
+              <tr><th>家長簽名</th><td>＿＿＿＿＿＿＿＿＿＿＿＿</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -704,6 +779,14 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
       const txt = c.parentElement.querySelector('.pt').textContent;
       try { await navigator.clipboard.writeText(txt); toast('已複製！貼到 Gemini 試試看'); beep(880, .12, 'sine'); }
       catch (err) { toast('無法自動複製，請長按文字複製'); }
+      return;
+    }
+    const nc = e.target.closest('.ncopy');
+    if (nc) {
+      const doc = document.getElementById(nc.dataset.target).cloneNode(true); doc.querySelectorAll('.stamp').forEach(x => x.remove()); doc.style.cssText = 'position:fixed;left:-9999px;width:800px'; document.body.appendChild(doc);
+      const txt = doc.innerText.replace(/\t/g, ' ｜ ').replace(/\n{3,}/g, '\n\n').trim(); doc.remove();
+      try { await navigator.clipboard.writeText(txt); toast('已複製通知內容！連同提示詞貼到 Gemini'); beep(880, .12, 'sine'); }
+      catch (err) { toast('無法自動複製，請選取文字後長按複製'); }
       return;
     }
     const q = e.target.closest('.faq button');
