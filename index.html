@@ -28,6 +28,9 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--b);outline-offset:3
 .logo{font:900 18px "Noto Sans TC";background:var(--r);color:var(--w);padding:3px 10px;border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);transform:rotate(-2deg);white-space:nowrap}
 .btitle{flex:1;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .count{font:26px "Bangers";letter-spacing:1px;white-space:nowrap}
+.vis{font:22px "Bangers";letter-spacing:1px;white-space:nowrap;background:var(--w);border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);padding:0 10px;height:36px;display:inline-flex;align-items:center;gap:6px;transform:rotate(-1.5deg)}
+.vis[hidden]{display:none}
+@media(max-width:520px){.vis{font-size:18px;padding:0 6px}}
 .ib{width:44px;height:44px;border:3px solid var(--k);background:var(--w);box-shadow:3px 3px 0 var(--k);font-weight:900;font-size:16px}
 .ib:active{transform:translate(3px,3px);box-shadow:none}
 
@@ -308,6 +311,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 <header class="bar">
   <span class="logo">紅焰教學</span>
   <span class="btitle">AI時代工具力：生活瑣事神助攻｜宜蘭縣家長講座</span>
+  <span class="vis" id="vis" hidden title="累計瀏覽人次（同一瀏覽器工作階段只算一次）" aria-label="累計瀏覽人次"></span>
   <span class="count" id="count">1 / 1</span>
   <button class="ib" id="tocBtn" aria-label="目錄" title="目錄（T）">☰</button>
   <button class="ib" id="snd" aria-label="音效開關" title="音效開關">🔊</button>
@@ -1131,6 +1135,30 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) poll(); }, { threshold: .6 }).observe(root);
     setInterval(poll, 1500);
     render();
+  }
+
+
+  /* ---------- 瀏覽人次計數器（Firebase 伺服器端 +1；同一工作階段只算一次） ---------- */
+  {
+    const cfg = window.WC || {}, el = document.getElementById('vis');
+    const base = cfg.dbUrl ? cfg.dbUrl.replace(/\/$/, '') : '', url = base + '/visits/total.json';
+    const show = n => { if (typeof n === 'number') { el.textContent = '👁 ' + n.toLocaleString('en-US'); el.hidden = false; } };
+    (async () => {
+      try {
+        const fresh = !sessionStorage.getItem('vis:c');
+        if (!base) {   /* 未設定資料庫：只在本機累計，供測試 */
+          let n = +localStorage.getItem('vis:local') || 0;
+          if (fresh) { n++; localStorage.setItem('vis:local', n); sessionStorage.setItem('vis:c', '1'); }
+          return show(n);
+        }
+        if (fresh) {
+          const r = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ '.sv': { increment: 1 } }) });
+          if (r.ok) sessionStorage.setItem('vis:c', '1');
+        }
+        const g = await fetch(url, { cache: 'no-store' });
+        if (g.ok) show(await g.json());
+      } catch (e) { /* 連線失敗就不顯示計數 */ }
+    })();
   }
 
   /* ---------- 全螢幕 ---------- */
