@@ -204,6 +204,28 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 .toc button:active{transform:translate(3px,3px);box-shadow:none}
 @media(max-width:560px){.toc{grid-template-columns:minmax(0,1fr)}}
 
+/* 休息倒數計時 */
+.brk{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.brkl{display:flex;flex-direction:column;gap:clamp(10px,1.6vw,18px);align-items:flex-start}
+.brkbig{font-size:clamp(60px,9.5vw,140px)}
+.timer{position:relative;background:var(--w);border:6px solid var(--k);box-shadow:10px 10px 0 var(--k);background-image:var(--dot);background-size:14px 14px;padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vw,18px);transform:rotate(1deg)}
+.tlabel{background:var(--k);color:var(--y);font-size:clamp(18px,2vw,24px);padding:0 14px;transform:rotate(-2deg)}
+.tdigits{font:clamp(76px,12vw,170px)/1 "Bangers";letter-spacing:4px;color:var(--r);-webkit-text-stroke:4px var(--k);paint-order:stroke fill;text-shadow:7px 7px 0 var(--k);font-variant-numeric:tabular-nums}
+.tbar{width:100%;height:26px;border:5px solid var(--k);background:var(--w);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--b);background-image:repeating-linear-gradient(45deg,rgba(17,17,17,.25) 0 8px,transparent 8px 16px);transition:width .25s linear}
+.tbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tb{height:52px;min-width:104px;padding:0 16px;border:4px solid var(--k);background:var(--y);font:26px "Bangers";letter-spacing:1.5px;box-shadow:5px 5px 0 var(--k)}
+.tb.go2{background:var(--g)}.tb.rs{background:var(--p)}
+.tb:active{transform:translate(5px,5px);box-shadow:none}
+.tup{display:none;right:-24px;top:-44px;width:clamp(120px,14vw,170px);font:clamp(20px,2.4vw,28px)/1 "Bangers";text-align:center;transform:rotate(8deg)}
+.timer[data-state=low] .tdigits{animation:tpulse .5s steps(2) infinite}
+.timer[data-state=done] .tdigits{color:var(--k);-webkit-text-stroke:0;text-shadow:none}
+.timer[data-state=done] .tbar i{background:var(--r)}
+.timer[data-state=done] .tup{display:grid;animation:tpulse .6s steps(2) infinite}
+@keyframes tpulse{50%{transform:scale(1.06)}}
+@media(max-width:860px){.brk{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.timer[data-state=low] .tdigits,.timer[data-state=done] .tup{animation:none}}
+
 /* 文字雲頁 */
 .wc .wcbox{position:relative;flex:1;min-height:clamp(320px,52vh,560px);background:var(--w);border:5px solid var(--k);box-shadow:6px 6px 0 var(--k);background-image:var(--dot);background-size:14px 14px}
 .wc canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -454,9 +476,24 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 <!-- 12 休息 -->
 <section class="slide sec" style="--slidebg:var(--p)" data-t="休息投票">
   <div class="frame" style="background:var(--y)">
-    <div class="kick">休息 5 分鐘</div>
-    <div class="big" style="color:var(--b)">BREAK!</div>
-    <div class="bubble" style="max-width:760px">聊天室小投票：<br>打 <b>1</b>＝最想試冰箱晚餐　打 <b>2</b>＝最想試學校通知<br>打 <b>3</b>＝零用錢　打 <b>4</b>＝家事分工</div>
+    <div class="brk">
+      <div class="brkl">
+        <div class="kick">休息 5 分鐘</div>
+        <div class="big brkbig" style="color:var(--b)">BREAK!</div>
+        <div class="bubble">聊天室小投票：<br>打 <b>1</b>＝最想試冰箱晚餐　打 <b>2</b>＝最想試學校通知<br>打 <b>3</b>＝零用錢　打 <b>4</b>＝家事分工</div>
+      </div>
+      <div class="timer" id="timer" data-state="idle">
+        <div class="tlabel en">COUNTDOWN</div>
+        <div class="tdigits" id="tDigits" role="timer" aria-live="off">05:00</div>
+        <div class="tbar" aria-hidden="true"><i id="tBar"></i></div>
+        <div class="tbtns">
+          <button type="button" class="tb go2" id="tGo">▶ START</button>
+          <button type="button" class="tb" id="tPlus">＋1 分</button>
+          <button type="button" class="tb rs" id="tReset">↺ RESET</button>
+        </div>
+        <div class="burst r tup"><span>TIME'S<br>UP!</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -815,6 +852,37 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     document.addEventListener('keydown', e => {
       if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); openToc(); }
     });
+  }
+
+
+  /* ---------- 休息倒數計時（5 分鐘） ---------- */
+  {
+    const TOTAL = 300, box = document.getElementById('timer');
+    const dig = document.getElementById('tDigits'), bar = document.getElementById('tBar'), go5 = document.getElementById('tGo');
+    let remain = TOTAL, endAt = 0, tick = null, total = TOTAL;
+    const fmt = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+    function paint() {
+      const sec = Math.max(0, Math.ceil(remain));
+      dig.textContent = fmt(sec); bar.style.width = (Math.max(0, remain) / total * 100) + '%';
+      box.dataset.state = remain <= 0 ? 'done' : (tick && sec <= 10 ? 'low' : 'idle');
+    }
+    function stop() { clearInterval(tick); tick = null; go5.textContent = remain <= 0 ? '▶ AGAIN' : '▶ START'; }
+    function loop() {
+      remain = (endAt - Date.now()) / 1000;
+      if (remain <= 0) { remain = 0; stop(); paint(); [660, 880, 660, 880, 1040].forEach((f, i) => setTimeout(() => beep(f, .25, 'square'), i * 300)); return; }
+      paint();
+    }
+    go5.onclick = () => {
+      if (tick) { remain = (endAt - Date.now()) / 1000; stop(); paint(); return; }
+      if (remain <= 0) { remain = total = TOTAL; }
+      endAt = Date.now() + remain * 1000; tick = setInterval(loop, 200); go5.textContent = '⏸ PAUSE'; beep(520, .08, 'triangle'); loop();
+    };
+    document.getElementById('tPlus').onclick = () => {
+      remain += 60; total = Math.max(total, remain); if (tick) endAt += 60000; paint();
+      if (!tick) go5.textContent = '▶ START';
+    };
+    document.getElementById('tReset').onclick = () => { stop(); remain = total = TOTAL; go5.textContent = '▶ START'; paint(); };
+    paint();
   }
 
   /* ---------- 全螢幕 ---------- */
