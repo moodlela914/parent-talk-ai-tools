@@ -991,8 +991,9 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     const stage = $b('blStage'), splash = $b('blSplash'), root = document.getElementById('blSlide');
     const LS = { th: 'bl:th', base: 'bl:base:' + bpath };
     let th = Math.max(5, +localStorage.getItem(LS.th) || 50), base = +localStorage.getItem(LS.base) || 0;
-    let raw = 0, last = -1, exploded = false, first = true, visible = false, busy = false;
-    const msgs = ['掃描 QR Code，點選小明一天遇到的事！', '水球慢慢變大了…', '越來越緊繃了！', '小心！快撐不住了！', '撐不住了！水球爆炸 💥 情緒也有上限，要及時釋放'];
+    let raw = 0, last = -1, boomLock = false, boomT = 0, first = true, visible = false, busy = false;
+    const BOOM_MS = 6000;
+    const msgs = ['掃描 QR Code，點選小明一天遇到的事！', '水球慢慢變大了…', '越來越緊繃了！', '小心！快撐不住了！', '撐不住了！水球爆炸 💥 情緒也有上限，要及時釋放（數字已歸零，重新開始）'];
     async function total() {
       if (!cfg.dbUrl) return JSON.parse(localStorage.getItem('bl:' + bpath) || '[]').length;
       const r = await fetch(cfg.dbUrl.replace(/\/$/, '') + '/' + bpath + '.json?shallow=true', { cache: 'no-store' });
@@ -1009,9 +1010,9 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
         src.connect(g); g.connect(ctx.destination); src.start();
       } catch (e) { /* 無法播放就略過 */ }
     }
-    function explode(anim) {
-      exploded = true; stage.classList.add('boomed');
-      if (!anim) return;
+    function startBoom() {
+      boomLock = true; base = raw; localStorage.setItem(LS.base, base);   /* 爆炸後點擊數歸零 */
+      stage.classList.add('boomed');
       const col = getComputedStyle(stage).getPropertyValue('--bc').trim() || '#ff3b3b';
       for (let i = 0; i < 34; i++) {
         const el = document.createElement('i'), a = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 220;
@@ -1023,18 +1024,29 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
       setTimeout(() => { splash.innerHTML = ''; }, 1300);
       stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
       boomSound();
+      clearTimeout(boomT); boomT = setTimeout(endBoom, BOOM_MS);
+    }
+    function endBoom() {
+      boomLock = false; last = -1; stage.classList.remove('boomed', 'shake'); splash.innerHTML = ''; render();
     }
     function render() {
-      const n = Math.max(0, raw - base), p = Math.min(1, n / th);
+      let n = Math.max(0, raw - base);
+      if (!boomLock && n >= th) {
+        if (first) { base = raw; localStorage.setItem(LS.base, base); n = 0; }   /* 重新載入時若已超標，直接歸零 */
+        else startBoom();
+      }
+      if (boomLock) {
+        $b('blN').textContent = th; $b('blT').textContent = th; $b('blBar').style.width = '100%';
+        stage.dataset.level = 3; $b('blMsg').textContent = msgs[4]; return;
+      }
+      const p = Math.min(1, n / th);
       $b('blN').textContent = n; $b('blT').textContent = th; $b('blBar').style.width = (p * 100) + '%';
       const lv = p >= .85 ? 3 : p >= .55 ? 2 : p >= .25 ? 1 : 0;
       stage.dataset.level = lv;
-      stage.style.setProperty('--s', (.3 + .7 * Math.min(1, p)).toFixed(3));
+      stage.style.setProperty('--s', (.3 + .7 * p).toFixed(3));
       stage.style.setProperty('--wa', (1 + p * 5).toFixed(2) + 'deg'); stage.style.setProperty('--wd', (2.4 - p * 1.6).toFixed(2) + 's');
-      if (n >= th && !exploded) explode(!first);
-      if (n < th && exploded) { exploded = false; stage.classList.remove('boomed'); }
-      $b('blMsg').textContent = exploded ? msgs[4] : msgs[lv];
-      if (last >= 0 && n > last && !exploded) { stage.classList.remove('pulse'); void stage.offsetWidth; stage.classList.add('pulse'); beep(300 + p * 500, .06, 'sine'); }
+      $b('blMsg').textContent = msgs[lv];
+      if (last >= 0 && n > last) { stage.classList.remove('pulse'); void stage.offsetWidth; stage.classList.add('pulse'); beep(300 + p * 500, .06, 'sine'); }
       last = n;
     }
     async function poll() {
@@ -1049,7 +1061,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     $b('blMinus').onclick = () => setTh(th - 5);
     $b('blPlus').onclick = () => setTh(th + 5);
     $b('blReset').onclick = () => {
-      base = raw; localStorage.setItem(LS.base, base); exploded = false; last = -1;
+      clearTimeout(boomT); boomLock = false; base = raw; localStorage.setItem(LS.base, base); last = -1;
       stage.classList.remove('boomed', 'shake'); splash.innerHTML = ''; render(); beep(440, .1, 'triangle');
     };
     $b('blGear').onclick = () => {

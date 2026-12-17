@@ -173,9 +173,8 @@ footer{text-align:center;font-weight:700;font-size:14px;margin-top:10px}
 
   const $ = id => document.getElementById(id), cfg = window.WC || {};
   const path = cfg.balloonPath || 'balloon/clicks';
-  const MAX = 3, SS = 'bl:per:' + (cfg.balloonPath || 'balloon/clicks');
+  const MAX = 3;   /* 每個情境最多點 3 下；只記在這個頁面，重新整理就清除 */
   let total = 0, per = {}; let warned = false;
-  try { per = JSON.parse(sessionStorage.getItem(SS) || '{}'); } catch (e) { per = {}; }
   if (!cfg.dbUrl) $('warn').style.display = 'block';
 
   $('nav').innerHTML = DAY.map(d => `<a href="#s-${d[0]}">${d[1]}</a>`).join('');
@@ -214,7 +213,6 @@ footer{text-align:center;font-weight:700;font-size:14px;margin-top:10px}
       $('msg').textContent = '這個情境已點滿 3 下，換別的看看！'; return;
     }
     per[k] = (per[k] || 0) + 1; total++;
-    try { sessionStorage.setItem(SS, JSON.stringify(per)); } catch (e) { /* 無痕模式等情況略過 */ }
     paint(c, per[k]);
     c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
     $('cnt').textContent = total;
