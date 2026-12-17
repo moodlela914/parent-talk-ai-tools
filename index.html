@@ -155,6 +155,12 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
   .frame{box-shadow:7px 7px 0 var(--k)}
 }
 @media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}.prog i{transition:none}}
+
+/* 文字雲頁 */
+.wc .wcbox{position:relative;flex:1;min-height:clamp(320px,52vh,560px);background:var(--w);border:5px solid var(--k);box-shadow:6px 6px 0 var(--k);background-image:var(--dot);background-size:14px 14px}
+.wc canvas{position:absolute;inset:0;width:100%;height:100%}
+.wc .wcempty{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(20px,3vw,32px) "Noto Sans TC";text-align:center;padding:20px}
+.wc .wcmeta{align-self:flex-end;font:22px "Bangers";letter-spacing:1px;background:var(--k);color:var(--y);padding:2px 12px}
 </style>
 </head>
 <body>
@@ -207,6 +213,17 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
       <div class="bubble">家庭教育的推展可採演講、座談、遠距教學等方式，並結合<mark>網際網路、行動通訊載具</mark>及其他資訊科技。<small>第 12 條｜推展方式（摘要）</small></div>
     </div>
     <div class="box r" style="margin-top:18px"><h3>今晚的目標</h3><p>讓手機成為<b>增進家人關係</b>的工具，而不是搶走家人時間的工具。</p></div>
+  </div>
+</section>
+
+<!-- 3.5 家長心聲文字雲（填寫頁：vote.html） -->
+<section class="slide" style="--slidebg:var(--p)" data-t="AI 心願文字雲">
+  <div class="frame wc">
+    <div class="kick">家長心聲</div>
+    <h2>您希望利用 AI 做甚麼？</h2>
+    <div class="wcbox"><canvas id="wcCanvas" aria-label="家長心聲文字雲"></canvas><div class="wcempty" id="wcEmpty">等待家長們的心聲⋯</div></div>
+    <div class="wcmeta" id="wcMeta" hidden></div>
+    <div class="burst b tr"><span>WOW!</span></div>
   </div>
 </section>
 
@@ -502,6 +519,7 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 </footer>
 <div class="toast" id="toast">已複製！</div>
 
+<script src="wc-config.js"></script>
 <script>
 {
   /* ---------- 星形爆炸對話框外形 ---------- */
@@ -543,6 +561,75 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
     ['H 情緒練習', '孩子說「我不想上學了」。請給我 3 種回應：脫口而出的、先接住情緒的、幫孩子說出感受的提問。'],
     ['家庭暗號', '請給我們家 5 個好記又不容易被猜到的家庭暗號點子，並說明遇到可疑電話時的確認步驟。']
   ];
+
+
+  /* ---------- 文字雲（資料來自 vote.html 的填寫） ---------- */
+  {
+    const cfg = window.WC || {}, cv = document.getElementById('wcCanvas'), cx = cv.getContext('2d');
+    const empty = document.getElementById('wcEmpty'), meta = document.getElementById('wcMeta');
+    const COLORS = ['#ff3b3b', '#2fb6ff', '#ff5fb0', '#4fb06a', '#ff8a00', '#7a3cff'];
+    const FONT = '"Noto Sans TC",sans-serif';
+    let words = [], busy = false;
+    async function load() {
+      if (!cfg.dbUrl) return JSON.parse(localStorage.getItem('wc:' + cfg.path) || '[]');
+      const r = await fetch(cfg.dbUrl.replace(/\/$/, '') + '/' + cfg.path + '.json', { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      return Object.values(await r.json() || {});
+    }
+    function tally(recs) {
+      const m = new Map();
+      for (const r of recs) for (const w of String(r.w || '').split('|')) {
+        const k = w.trim().toLowerCase(); if (k) m.set(k, (m.get(k) || 0) + 1);
+      }
+      return [...m].sort((a, b) => b[1] - a[1]).slice(0, 60);
+    }
+    function draw() {
+      const box = cv.parentElement, dpr = window.devicePixelRatio || 1;
+      const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+      cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx.clearRect(0, 0, W, H);
+      if (!words.length) return;
+      const hi = words[0][1], lo = words[words.length - 1][1], placed = [];
+      const maxSize = Math.min(H * 0.28, W * 0.14), minSize = Math.max(18, Math.min(W, H) * 0.045);
+      const hit = b => placed.some(p => !(b.x + b.w < p.x || b.x > p.x + p.w || b.y + b.h < p.y || b.y > p.y + p.h));
+      cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
+      words.forEach(([t, c], i) => {
+        const k = hi === lo ? 0.6 : (c - lo) / (hi - lo);
+        let size = minSize + k * (maxSize - minSize);
+        const rot = i > 2 && i % 4 === 3 && t.length <= 4;
+        for (let tries = 0; tries < 6; tries++, size *= 0.88) {
+          cx.font = '900 ' + size + 'px ' + FONT;
+          const tw = cx.measureText(t).width, pad = 10;
+          const w = (rot ? size : tw) + pad * 2, h = (rot ? tw : size) + pad * 2;
+          for (let a = 0, r = 0; r < Math.max(W, H); a += 0.3, r += 1.1) {
+            const x = W / 2 + r * Math.cos(a) * 1.7 - w / 2, y = H / 2 + r * Math.sin(a) - h / 2;
+            const b = { x, y, w, h };
+            if (x < 4 || y < 4 || x + w > W - 4 || y + h > H - 4 || hit(b)) continue;
+            placed.push(b);
+            cx.save(); cx.translate(x + w / 2, y + h / 2); if (rot) cx.rotate(-Math.PI / 2);
+            cx.font = '900 ' + size + 'px ' + FONT;
+            cx.fillStyle = '#111'; cx.fillText(t, 4, 4);
+            cx.lineWidth = Math.max(3, size / 14); cx.strokeStyle = '#111'; cx.strokeText(t, 0, 0);
+            cx.fillStyle = COLORS[i % COLORS.length]; cx.fillText(t, 0, 0);
+            cx.restore(); return;
+          }
+        }
+      });
+    }
+    async function refresh() {
+      if (busy) return; busy = true;
+      try {
+        const recs = await load(); words = tally(recs);
+        empty.style.display = words.length ? 'none' : 'grid';
+        meta.hidden = !recs.length; meta.textContent = recs.length + ' 位家長的心聲';
+        draw();
+      } catch (e) { /* 連線失敗時保留上一次的畫面 */ }
+      busy = false;
+    }
+    new ResizeObserver(draw).observe(cv.parentElement);
+    (document.fonts && document.fonts.ready || Promise.resolve()).then(refresh);
+    setInterval(refresh, 4000);
+  }
 
   /* ---------- 音效（Web Audio 合成） ---------- */
   let ctx = null, soundOn = true;
