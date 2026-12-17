@@ -234,8 +234,8 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 .blstage[data-level="2"]{--bc:#ff5fb0}.blstage[data-level="3"]{--bc:#ff3b3b}
 .balsvg{position:absolute;inset:0;width:100%;height:100%}
 .bfill{fill:var(--bc);transition:fill .5s}
-#bal{transform-origin:200px 438px;transform:scale(var(--s,.3));transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
-.wob{transform-origin:200px 438px;animation:blw var(--wd,2.4s) ease-in-out infinite}
+#bal{transform-origin:200px 82px;transform:scale(var(--s,.3));transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.wob{transform-origin:200px 82px;animation:blw var(--wd,2.4s) ease-in-out infinite}
 @keyframes blw{0%,100%{transform:rotate(calc(var(--wa,1deg) * -1))}50%{transform:rotate(var(--wa,1deg))}}
 .flow{animation:blf .6s linear infinite}
 @keyframes blf{to{stroke-dashoffset:-25}}
@@ -243,11 +243,11 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
 .blstage[data-level="3"] .crack{opacity:1}
 .blstage.pulse #bal{animation:blp .3s}
 @keyframes blp{40%{filter:brightness(1.2)}}
-.splash{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none}
+.splash{position:absolute;left:50%;top:56%;width:0;height:0;pointer-events:none}
 .splash i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border:4px solid var(--k);border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--sc,#2fb6ff);animation:blfly 1.1s cubic-bezier(.1,.7,.3,1) forwards}
 .splash i.sc{border-radius:0;clip-path:polygon(0 0,100% 30%,40% 100%);border:0}
 @keyframes blfly{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(var(--sz,1)) rotate(var(--r,0deg));opacity:0}}
-.boom{display:none;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-6deg);font:clamp(70px,12vw,150px)/1 "Bangers";letter-spacing:4px;color:var(--y);-webkit-text-stroke:5px var(--k);paint-order:stroke fill;text-shadow:8px 8px 0 var(--k);white-space:nowrap}
+.boom{display:none;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-6deg);font:clamp(70px,12vw,150px)/1 "Bangers";letter-spacing:4px;color:var(--y);-webkit-text-stroke:5px var(--k);paint-order:stroke fill;text-shadow:8px 8px 0 var(--k);white-space:nowrap}
 .blstage.boomed .boom{display:block;animation:blb .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes blb{0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}}
 .blstage.boomed #bal{display:none}
@@ -626,18 +626,20 @@ a.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--k)}
             <clipPath id="blClip"><path id="blBodyClip" d="M200 40C300 40 350 120 350 210C350 320 270 400 200 410C130 400 50 320 50 210C50 120 100 40 200 40Z"/></clipPath>
           </defs>
           <g class="hose">
-            <path d="M200 440 Q200 490 140 492 L16 492" fill="none" stroke="#111" stroke-width="36" stroke-linecap="round"/>
-            <path d="M200 440 Q200 490 140 492 L16 492" fill="none" stroke="#2fb6ff" stroke-width="22" stroke-linecap="round"/>
-            <path class="flow" d="M200 440 Q200 490 140 492 L16 492" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 22"/>
-            <rect x="4" y="468" width="26" height="48" fill="#ffe14d" stroke="#111" stroke-width="6"/>
+            <path d="M200 -10 L200 86" fill="none" stroke="#111" stroke-width="36" stroke-linecap="butt"/>
+            <path d="M200 -10 L200 86" fill="none" stroke="#2fb6ff" stroke-width="22" stroke-linecap="butt"/>
+            <path class="flow" d="M200 -10 L200 86" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 22"/>
+            <rect x="170" y="-6" width="60" height="26" fill="#ffe14d" stroke="#111" stroke-width="6"/>
           </g>
           <g id="bal">
             <g class="wob">
-              <path d="M185 408 L215 408 L226 438 L174 438Z" class="bfill" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
-              <path class="bfill" d="M200 40C300 40 350 120 350 210C350 320 270 400 200 410C130 400 50 320 50 210C50 120 100 40 200 40Z" stroke="#111" stroke-width="10" stroke-linejoin="round"/>
-              <g clip-path="url(#blClip)"><rect x="150" y="140" width="220" height="280" fill="url(#blDots)"/></g>
-              <path d="M104 150Q108 92 168 74" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".9"/>
-              <g class="crack" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M250 90l-18 34 22 14-20 36"/><path d="M120 250l30-10-6 28 24 6"/></g>
+              <g transform="translate(0,520) scale(1,-1)">
+                <path d="M185 408 L215 408 L226 438 L174 438Z" class="bfill" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+                <path class="bfill" d="M200 40C300 40 350 120 350 210C350 320 270 400 200 410C130 400 50 320 50 210C50 120 100 40 200 40Z" stroke="#111" stroke-width="10" stroke-linejoin="round"/>
+                <g clip-path="url(#blClip)"><rect x="150" y="40" width="220" height="220" fill="url(#blDots)"/></g>
+              </g>
+              <path d="M88 350Q90 290 138 258" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".9"/>
+              <g class="crack" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M250 430l-18-34 22-14-20-36"/><path d="M120 270l30 10-6-28 24-6"/></g>
             </g>
           </g>
         </svg>
